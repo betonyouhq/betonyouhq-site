@@ -6,27 +6,30 @@
 <title>Bet on You HQ</title>
 <meta name="claude:search" content="A one-page business website for Bet on You HQ, an game film evaluation and athlete visibility service for high school football players and their families. Visitors pick a path, read how the film breakdown works, compare packages, and request an evaluation. Styled like a stadium scoreboard in deep field green with chalk-white play diagrams and gold accents.">
 <meta name="description" content="Game film evaluations, athlete graphics and visibility support for high school football athletes and families.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a coach in the film room — direct, warm, no hype.
    IDEA: a scoreboard and a telestrated film frame; every section is a down on the field.
    PICTURE: a game-film frame with chalk X's and O's, a route drawn in gold, and a scrub bar.
    COLOUR and TYPE: field green ground, chalk white, gold accent; Barlow Condensed headings, Barlow body.
    LAYOUT: full-width green bands alternating with chalk bands, yard-line rules between sections. */
-:root{color-scheme:light dark;--field:#0f3d2e;--field2:#14513c;--chalk:light-dark(#f6f5ef,#0b221a);--card:light-dark(#ffffff,#123327);--ink:light-dark(#102019,#eef3ee);--mute:light-dark(#4b5d55,#a9bdb2);--gold:#f2b705;--line:light-dark(#d9ded6,#24493b)}
+:root{color-scheme:light dark;--field:#0e0f11;--field2:#1c1f22;--chalk:light-dark(#f5f6f3,#0e0f11);--card:light-dark(#ffffff,#191b1e);--ink:light-dark(#0e0f11,#eeefef);--mute:light-dark(#55595e,#a6abb0);--gold:#bfdc03;--line:light-dark(#dcdedb,#2a2d31)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--chalk);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h1,h2{font-style:italic}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
 h2{font-size:clamp(32px,4.4vw,48px)}h3{font-size:24px}
 p{margin:0 0 1em;max-width:66ch}a{color:inherit}
 .band{padding:clamp(40px,6vw,88px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
-.green{background:var(--field);color:#eef3ee}.green p{color:#cfe0d6}
+.green{background:var(--field);color:#eeefef}.green p{color:#c9ccd0}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:6px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.02em;text-decoration:none;border:2px solid var(--gold);cursor:pointer}
-.btn.gold{background:var(--gold);color:#13241c}.btn.ghost{background:transparent;color:inherit}
+.btn.gold{background:var(--gold);color:#0e0f11}.btn.ghost{background:transparent;color:inherit}
 .btn:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -34,20 +37,18 @@ p{margin:0 0 1em;max-width:66ch}a{color:inherit}
 <body>
 
 <style>
-.nav{position:sticky;top:0;z-index:10;background:var(--field);color:#fff;border-bottom:4px solid var(--gold)}
+.nav{position:sticky;top:0;z-index:10;background:#fff;color:#0e0f11;border-bottom:4px solid var(--gold);box-shadow:0 2px 10px rgba(0,0,0,.08)}
 .nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 24px "Barlow Condensed",sans-serif}
-.logo svg{width:34px;height:34px}
+.logo{display:flex;align-items:center;text-decoration:none}
+.logo img{height:48px;width:auto;display:block}
+@media(max-width:760px){.logo img{height:36px}}
 .links{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap;font-weight:600;font-size:15px}
-.links a{text-decoration:none;padding:8px 0}.links a:hover{color:var(--gold)}
-@media(max-width:760px){.links{order:3;width:100%;margin:0;gap:14px;overflow-x:auto;flex-wrap:nowrap}.links a{flex:none}.nav .btn{margin-left:auto;min-height:40px;padding:0 14px;font-size:16px}}
+.links a{text-decoration:none;padding:8px 0;border-bottom:3px solid transparent}.links a:hover{border-bottom-color:var(--gold)}
+@media(max-width:760px){.links{order:3;width:100%;margin:0;gap:14px;overflow-x:auto;flex-wrap:nowrap}.links a{flex:none}.nav .btn{display:none}}
 </style>
 <header class="nav">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="Bet on You HQ home">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#f2b705"/><path d="M11 12h10a5 5 0 0 1 0 10h-10zm0 10h11a5 5 0 0 1 0 10H11z" fill="none" stroke="#0f3d2e" stroke-width="3.4"/></svg>
-      Bet on You HQ
-    </a>
+    <a class="logo" href="#top" aria-label="Bet on You HQ home"><img src="logo.png" alt="Bet on You HQ: The Film Room" width="900" height="161"></a>
     <nav class="links" aria-label="Main">
       <a href="#paths">Services</a><a href="#how">How it works</a><a href="#packages">Packages</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
     </nav>
@@ -61,11 +62,11 @@ p{margin:0 0 1em;max-width:66ch}a{color:inherit}
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
 .hero h1{font-size:clamp(44px,6.4vw,76px);margin-bottom:.3em}
 .hero h1 span{color:var(--gold)}
-.hero p.lead{font-size:clamp(18px,1.6vw,21px);color:#d8e7de}
+.hero p.lead{font-size:clamp(18px,1.6vw,21px);color:#d6d9dc}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 18px}
-.ticks{display:flex;gap:18px;flex-wrap:wrap;font-size:15px;color:#cfe0d6;padding:0;margin:0;list-style:none}
+.ticks{display:flex;gap:18px;flex-wrap:wrap;font-size:15px;color:#c9ccd0;padding:0;margin:0;list-style:none}
 .ticks li::before{content:"✓ ";color:var(--gold);font-weight:700}
-.frame{position:relative;aspect-ratio:16/10;border-radius:10px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.35);border:3px solid #0a2a20}
+.frame{position:relative;aspect-ratio:16/10;border-radius:10px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.35);border:3px solid #08090a}
 .frame svg{position:absolute;inset:0;width:100%;height:100%}
 .draw{stroke-dasharray:420;stroke-dashoffset:420;animation:route 2.4s .6s ease-out forwards}
 @keyframes route{to{stroke-dashoffset:0}}
@@ -91,27 +92,27 @@ p{margin:0 0 1em;max-width:66ch}a{color:inherit}
         </g>
         <rect width="640" height="330" fill="url(#lamp)"/>
         <g fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round">
-          <g id="o"><circle r="11"/></g>
+          <defs><g id="o"><circle r="11"/></g></defs>
           <use href="#o" x="250" y="210"/><use href="#o" x="275" y="210"/><use href="#o" x="300" y="210"/><use href="#o" x="325" y="210"/><use href="#o" x="350" y="210"/><use href="#o" x="300" y="250"/><use href="#o" x="140" y="212"/><use href="#o" x="470" y="212"/>
         </g>
         <g stroke="#ffd9d9" stroke-width="3.5" stroke-linecap="round">
-          <g id="x"><line x1="-9" y1="-9" x2="9" y2="9"/><line x1="9" y1="-9" x2="-9" y2="9"/></g>
+          <defs><g id="x"><line x1="-9" y1="-9" x2="9" y2="9"/><line x1="9" y1="-9" x2="-9" y2="9"/></g></defs>
           <use href="#x" x="262" y="175"/><use href="#x" x="300" y="172"/><use href="#x" x="338" y="175"/><use href="#x" x="150" y="150"/><use href="#x" x="470" y="140"/><use href="#x" x="300" y="110"/><use href="#x" x="390" y="80"/>
         </g>
-        <path class="draw" d="M470 200 L470 120 Q470 96 446 92 L330 70" fill="none" stroke="#f2b705" stroke-width="6" stroke-linecap="round"/>
-        <path d="M330 70 l14 -10 M330 70 l16 6" stroke="#f2b705" stroke-width="6" stroke-linecap="round"/>
-        <circle cx="470" cy="212" r="22" fill="none" stroke="#f2b705" stroke-width="3" stroke-dasharray="6 6"/>
+        <path class="draw" d="M470 200 L470 120 Q470 96 446 92 L330 70" fill="none" stroke="#bfdc03" stroke-width="6" stroke-linecap="round"/>
+        <path d="M330 70 l14 -10 M330 70 l16 6" stroke="#bfdc03" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="470" cy="212" r="22" fill="none" stroke="#bfdc03" stroke-width="3" stroke-dasharray="6 6"/>
         <g font-family="Barlow Condensed,sans-serif" font-weight="700">
-          <rect x="486" y="226" width="128" height="34" rx="5" fill="#0f3d2e"/>
-          <text x="498" y="249" fill="#f2b705" font-size="18">Rep 14 · clean release</text>
-          <rect x="24" y="22" width="148" height="34" rx="5" fill="#0f3d2e"/>
+          <rect x="432" y="226" width="188" height="34" rx="5" fill="#0e0f11"/>
+          <text x="444" y="249" fill="#bfdc03" font-size="18">Rep 14 · clean release</text>
+          <rect x="24" y="22" width="148" height="34" rx="5" fill="#0e0f11"/>
           <text x="36" y="45" fill="#fff" font-size="18">Q2 · 2nd &amp; 7 · WR</text>
         </g>
-        <rect y="330" width="640" height="70" fill="#0a2a20"/>
-        <rect x="24" y="356" width="592" height="8" rx="4" fill="#1f4d3c"/>
-        <rect x="24" y="356" width="330" height="8" rx="4" fill="#f2b705"/>
-        <g fill="#fff"><circle cx="90" cy="360" r="5"/><circle cx="170" cy="360" r="5"/><circle cx="262" cy="360" r="5"/><circle cx="354" cy="360" r="8" fill="#f2b705"/><circle cx="430" cy="360" r="5"/><circle cx="520" cy="360" r="5"/></g>
-        <text x="24" y="392" fill="#a9bdb2" font-family="Barlow,sans-serif" font-size="14">6 reps tagged · 3 strengths · 2 things to work on</text>
+        <rect y="330" width="640" height="70" fill="#08090a"/>
+        <rect x="24" y="356" width="592" height="8" rx="4" fill="#2a2d31"/>
+        <rect x="24" y="356" width="330" height="8" rx="4" fill="#bfdc03"/>
+        <g fill="#fff"><circle cx="90" cy="360" r="5"/><circle cx="170" cy="360" r="5"/><circle cx="262" cy="360" r="5"/><circle cx="354" cy="360" r="8" fill="#bfdc03"/><circle cx="430" cy="360" r="5"/><circle cx="520" cy="360" r="5"/></g>
+        <text x="24" y="392" fill="#a6abb0" font-family="Barlow,sans-serif" font-size="14">6 reps tagged · 3 strengths · 2 things to work on</text>
       </svg>
     </div>
   </div>
@@ -147,7 +148,7 @@ p{margin:0 0 1em;max-width:66ch}a{color:inherit}
 .down{font:800 20px "Barlow Condensed",sans-serif;color:var(--gold);display:block;margin-bottom:6px}
 .ai{margin-top:28px;background:var(--field2);border-radius:10px;padding:20px 24px;display:flex;gap:16px;align-items:flex-start}
 .ai svg{flex:none;width:40px;height:40px}
-.ai p{margin:0;color:#e3eee7}
+.ai p{margin:0;color:#e2e4e6}
 @media(max-width:760px){.steps{grid-template-columns:1fr}.step + .step{padding-left:0;border-left:0;border-top:1px solid rgba(255,255,255,.18)}}
 </style>
 <section class="band green" id="how">
@@ -160,7 +161,7 @@ p{margin:0 0 1em;max-width:66ch}a{color:inherit}
       <div class="step"><span class="down">3rd down · Direction</span><h3>A plan you can actually use</h3><p>You get your top strengths, the two or three things to fix first, and drills to work on before your next game or camp.</p></div>
     </div>
     <div class="ai">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#f2b705"/><path d="M11 21l6 6 12-13" stroke="#0f3d2e" stroke-width="3.6" fill="none" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#bfdc03"/><path d="M11 21l6 6 12-13" stroke="#0e0f11" stroke-width="3.6" fill="none" stroke-linecap="round"/></svg>
       <p><strong>Reviewed by our team.</strong> Every evaluation is put together by the Bet on You HQ team and checked before it reaches you, so the feedback is clear, accurate and fits your position.</p>
     </div>
   </div>
@@ -180,7 +181,7 @@ p{margin:0 0 1em;max-width:66ch}a{color:inherit}
     <div>
       <h2>What comes with every evaluation</h2>
       <p>You're not just getting a score. You're getting feedback you can understand, content you can share, and a path forward.</p>
-      <p>The Film Room Breakdown goes deeper, with clipped film evidence for every point and a month of researched visibility to programs that fit your level.</p>
+      <p>The Film Room Breakdown goes deeper: up to three videos, clipped film evidence for every point, a Role &amp; Usage Fit with Final Thoughts, and 60 days of researched visibility to programs that fit your level.</p>
       <a class="btn gold" href="#packages">Compare packages</a>
     </div>
     <ul class="inc">
@@ -196,7 +197,7 @@ p{margin:0 0 1em;max-width:66ch}a{color:inherit}
 .pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
 .plan{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px;display:flex;flex-direction:column}
 .plan.best{border:3px solid var(--gold);box-shadow:0 18px 40px rgba(15,61,46,.18)}
-.badge{align-self:flex-start;background:var(--gold);color:#13241c;font:700 14px Barlow,sans-serif;padding:3px 10px;border-radius:99px;margin-bottom:10px}
+.badge{align-self:flex-start;background:var(--gold);color:#0e0f11;font:700 14px Barlow,sans-serif;padding:3px 10px;border-radius:99px;margin-bottom:10px}
 .price{font:800 clamp(40px,4vw,52px) "Barlow Condensed",sans-serif;white-space:nowrap;margin:4px 0}
 .price small{font-size:20px;color:var(--mute)}
 .turn{color:var(--mute);font-size:15px;margin-bottom:14px}
@@ -209,11 +210,11 @@ p{margin:0 0 1em;max-width:66ch}a{color:inherit}
     <h2>Packages</h2>
     <p>Start small or go all in. Every package includes athlete graphics and an Athlete Spotlight; the film packages add written feedback from our team.</p>
     <div class="pk">
-      <article class="plan"><h3>First Look</h3><div class="price">$25</div><div class="turn">One game · about 3 business days</div>
-        <ul><li>Review of one game's film</li><li>Top 3 strengths and top 2 fixes</li><li>One athlete graphic</li><li>Athlete Spotlight profile</li></ul>
+      <article class="plan"><h3>First Look</h3><div class="price">$25</div><div class="turn">One video · about 3 business days</div>
+        <ul><li>Review of one game's film or one highlight video</li><li>Top 3 strengths and top 2 areas to improve</li><li>2 athlete graphics</li><li>Athlete Spotlight profile</li><li>2 social media features</li></ul>
         <a class="btn ghost" data-pay="first-look" href="request.html?pkg=first-look">Get a First Look</a></article>
-      <article class="plan best"><span class="badge">Most complete</span><h3>Film Room Breakdown</h3><div class="price">$100</div><div class="turn">Up to two games · about 5 business days</div>
-        <ul><li>Rep-by-rep breakdown with clipped film evidence</li><li>Position-specific trait report</li><li>Drill plan for the next 30 days</li><li>Graphics pack and Athlete Spotlight</li><li>30 days of researched visibility</li></ul>
+      <article class="plan best"><span class="badge">Most complete</span><h3>Film Room Breakdown</h3><div class="price">$100</div><div class="turn">Up to 3 videos · about 5 business days</div>
+        <ul><li>Rep-by-rep breakdown with clipped film evidence</li><li>Position-specific trait report</li><li>Role &amp; Usage Fit and Final Thoughts</li><li>Drill plan for the next 30 days</li><li>4 athlete graphics and a full Athlete Spotlight profile</li><li>4 social media features</li><li>60 days of researched visibility</li></ul>
         <a class="btn gold" data-pay="film-room" href="request.html?pkg=film-room">Get the Breakdown</a></article>
       <article class="plan"><h3>Monthly Spotlight</h3><div class="price">$15<small>/month</small></div><div class="turn">No film needed · cancel any time</div>
         <ul><li>Athlete Spotlight profile page, kept up to date</li><li>One fresh athlete graphic every month</li><li>Stats, honors and measurables updated as you send them</li></ul>
@@ -267,7 +268,7 @@ p{margin:0 0 1em;max-width:66ch}a{color:inherit}
   <div class="wrap faq">
     <h2>Questions families ask</h2>
     <details><summary>Who is Bet on You HQ for?</summary><p>High school football athletes and their parents or guardians. If the athlete is under 18, a parent or guardian places the order and receives the report.</p></details>
-    <details><summary>What film should I send?</summary><p>Full-game film works best — a Hudl link or a video file of a complete game. Highlight reels only show your best plays; coaches want to see every snap, and so do we.</p></details>
+    <details><summary>What film should I send?</summary><p>Full-game film gives the most complete picture, because coaches want to see every snap. A highlight video works for the First Look. The Film Room Breakdown covers up to three videos, such as full games, halves or highlight reels.</p></details>
     <details><summary>Who reviews my film?</summary><p>Our team reviews your film and puts together your report. Every evaluation is checked before it's delivered, so the feedback is accurate and makes sense for your position.</p></details>
     <details><summary>How long does it take?</summary><p>Most individual evaluations are delivered within a few business days after we receive your film and details.</p></details>
     <details><summary>Will this get me recruited?</summary><p>No one can promise that, and we won't. Bet on You HQ gives independent feedback and visibility support. We are not a recruiting service and don't guarantee coach contact, offers or scholarships.</p></details>
@@ -281,7 +282,7 @@ p{margin:0 0 1em;max-width:66ch}a{color:inherit}
 .st b{display:block;font:800 20px "Barlow Condensed",sans-serif;color:var(--gold);margin-bottom:4px}
 .st p{margin:0}
 .paybtns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px}
-.other{color:#cfe0d6}.other a{color:var(--gold);font-weight:600}
+.other{color:#c9ccd0}.other a{color:var(--gold);font-weight:600}
 .mail{font:700 20px "Barlow Condensed",sans-serif;color:var(--gold);word-break:break-all}
 @media(max-width:820px){.start{grid-template-columns:1fr}}
 </style>
@@ -304,7 +305,7 @@ p{margin:0 0 1em;max-width:66ch}a{color:inherit}
 </section>
 
 <style>
-footer{background:#0a2a20;color:#a9bdb2;font-size:15px}
+footer{background:#08090a;color:#a6abb0;font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:flex-start}
 footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a{text-decoration:none;padding:6px 0}footer a:hover{color:var(--gold)}
 footer p{max-width:62ch;margin:0}
@@ -312,9 +313,10 @@ footer p{max-width:62ch;margin:0}
 <footer class="band" style="padding-block:36px">
   <div class="wrap">
     <div>
-      <p><strong style="color:#fff">Bet on You HQ</strong> · Based in North Carolina, serving athletes nationwide.</p>
+      <img src="logo-white.png" alt="Bet on You HQ: The Film Room" width="900" height="161" style="height:40px;width:auto;display:block;margin-bottom:14px">
+      <p>Based in North Carolina, serving athletes nationwide.</p>
       <p style="margin-top:8px">Evaluations are for development and education only. Bet on You HQ is not a recruiting service and does not guarantee recruiting outcomes.</p>
-      <p style="margin-top:8px">© 2026 Lion Heart Holding Company LLC, doing business as Bet on You HQ.</p>
+      <p style="margin-top:8px">© 2026 Bet on You HQ. All rights reserved.</p>
     </div>
     <nav aria-label="Footer"><a href="#packages">Packages</a><a href="#faq">FAQ</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="accessibility.html">Accessibility</a><a href="starter-guide.html">Free guide</a><a href="#contact">Contact</a></nav>
   </div>

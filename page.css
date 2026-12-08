@@ -1,30 +1,32 @@
 /* Shared styles for Bet on You HQ inner pages (terms, privacy, accessibility, starter guide, thanks).
    Same scoreboard look as the home page: field green, chalk, gold; Barlow Condensed + Barlow. */
-:root{color-scheme:light dark;--field:#0f3d2e;--field2:#14513c;--chalk:light-dark(#f6f5ef,#0b221a);--card:light-dark(#ffffff,#123327);--ink:light-dark(#102019,#eef3ee);--mute:light-dark(#4b5d55,#a9bdb2);--gold:#f2b705;--line:light-dark(#d9ded6,#24493b)}
+:root{color-scheme:light dark;--field:#0e0f11;--field2:#1c1f22;--chalk:light-dark(#f5f6f3,#0e0f11);--card:light-dark(#ffffff,#191b1e);--ink:light-dark(#0e0f11,#eeefef);--mute:light-dark(#55595e,#a6abb0);--gold:#bfdc03;--line:light-dark(#dcdedb,#2a2d31)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--chalk);color:var(--ink);font:17px/1.65 Barlow,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .45em}
+h1,h2{font-style:italic}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;line-height:1.08;text-wrap:balance;margin:0 0 .45em}
 h1{font-size:clamp(40px,5.6vw,64px)}h2{font-size:clamp(26px,3vw,34px);margin-top:1.6em}h3{font-size:22px;margin-top:1.2em}
 p,li{max-width:70ch}a{color:inherit}
-.nav{position:sticky;top:0;z-index:10;background:var(--field);color:#fff;border-bottom:4px solid var(--gold)}
+.nav{position:sticky;top:0;z-index:10;background:#fff;color:#0e0f11;border-bottom:4px solid var(--gold);box-shadow:0 2px 10px rgba(0,0,0,.08)}
 .nav .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 24px "Barlow Condensed",sans-serif}
-.logo svg{width:34px;height:34px}
-.nav .back{margin-left:auto;font-weight:600;text-decoration:none;padding:10px 0}.nav .back:hover{color:var(--gold)}
+.logo{display:flex;align-items:center;text-decoration:none}
+.logo img{height:44px;width:auto;display:block}
+@media(max-width:600px){.logo img{height:32px}}
+.nav .back{margin-left:auto;font-weight:600;text-decoration:none;padding:10px 0}.nav .back:hover{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px}
 .title{background:var(--field);color:#fff;padding:clamp(36px,5vw,72px) max(5vw,16px)}
-.title .in{max-width:900px;margin:0 auto}.title p{color:#cfe0d6;margin:0}
+.title .in{max-width:900px;margin:0 auto}.title p{color:#c9ccd0;margin:0}
 .doc{max-width:900px;margin:0 auto;padding:clamp(28px,4vw,56px) max(5vw,16px) 64px}
 .doc ul,.doc ol{padding-left:22px}.doc li{margin-bottom:6px}
 .box{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:8px;padding:18px 22px;margin:20px 0}
 .box p:last-child{margin-bottom:0}
 .toc{display:flex;flex-wrap:wrap;gap:8px 18px;padding:0;margin:0 0 8px;list-style:none;font-weight:600;font-size:15px}
 .toc a{text-decoration:none;border-bottom:2px solid var(--gold)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:6px;font:700 18px "Barlow Condensed",sans-serif;text-decoration:none;border:2px solid var(--gold);cursor:pointer;background:var(--gold);color:#13241c}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:6px;font:700 18px "Barlow Condensed",sans-serif;text-decoration:none;border:2px solid var(--gold);cursor:pointer;background:var(--gold);color:#0e0f11}
 .btn.ghost{background:transparent;color:inherit}
 a:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-footer{background:#0a2a20;color:#a9bdb2;font-size:15px;padding:32px max(5vw,16px)}
+footer{background:#08090a;color:#a6abb0;font-size:15px;padding:32px max(5vw,16px)}
 footer .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
 footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a{text-decoration:none;padding:6px 0}footer a:hover{color:var(--gold)}
 footer p{margin:0;max-width:62ch}

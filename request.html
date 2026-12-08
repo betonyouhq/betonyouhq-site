@@ -5,8 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Athlete request form · Bet on You HQ</title>
 <meta name="claude:search" content="The athlete request form for Bet on You HQ, shown after a family pays for a film evaluation package. Collects parent or guardian contact details, athlete information, film links and sharing permission, and also takes general requests. Long single-column form in field green and gold.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="page.css">
 <style>
 .contact{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(24px,4vw,56px);align-items:start}
@@ -25,7 +27,7 @@
 .req input[type=file]{padding:10px}
 .opts{display:grid;gap:8px;margin-top:6px}
 .opt{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:12px 14px;cursor:pointer;background:var(--chalk)}
-.opt input{width:20px;height:20px;margin-top:3px;accent-color:#0f3d2e;flex:none}
+.opt input{width:20px;height:20px;margin-top:3px;accent-color:#0e0f11;flex:none}
 .opt:has(input:checked){border-color:var(--gold);box-shadow:inset 0 0 0 2px var(--gold)}
 .opt b{display:block}.opt span{color:var(--mute);font-size:15px}
 .req input:focus-visible,.req select:focus-visible,.req textarea:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
@@ -37,7 +39,7 @@
 
 .wrapf{max-width:900px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px) 64px}
 .req{border:1px solid var(--line)}
-.paid{display:flex;gap:14px;align-items:flex-start;background:#e7f4ec;color:#0f3d2e;border:2px solid #2f7a4f;border-radius:10px;padding:16px 18px;margin-bottom:22px}
+.paid{display:flex;gap:14px;align-items:flex-start;background:#e7f4ec;color:#0e0f11;border:2px solid #2f7a4f;border-radius:10px;padding:16px 18px;margin-bottom:22px}
 .paid svg{flex:none;width:30px;height:30px}
 .paid p{margin:0}
 .warn{background:light-dark(#fff7dc,#3a3110);border:2px solid var(--gold);border-radius:10px;padding:16px 18px;margin-bottom:22px}
@@ -50,7 +52,7 @@
 </head>
 <body>
 <header class="nav"><div class="in">
-  <a class="logo" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#f2b705"/><path d="M11 12h10a5 5 0 0 1 0 10h-10zm0 10h11a5 5 0 0 1 0 10H11z" fill="none" stroke="#0f3d2e" stroke-width="3.4"/></svg>Bet on You HQ</a>
+  <a class="logo" href="index.html" aria-label="Bet on You HQ home"><img src="logo.png" alt="Bet on You HQ: The Film Room" width="900" height="161"></a>
   <a class="back" href="index.html">← Back to home</a>
 </div></header>
 
@@ -140,8 +142,9 @@
       <fieldset>
         <legend>4. Film</legend>
         <div class="f2">
-          <div class="full"><label class="l" for="fLink">Film link (Hudl, YouTube or Google Drive) <i>*</i></label><p class="hint">Make sure the link is shared so anyone with it can view.</p><input id="fLink" type="url" name="Film link" placeholder="https://" required></div>
-          <div class="full"><label class="l" for="fLink2">Second game link (Film Room Breakdown)</label><input id="fLink2" type="url" name="Second film link" placeholder="https://"></div>
+          <div class="full"><label class="l" for="fLink">Video link (Hudl, YouTube or Google Drive) <i>*</i></label><p class="hint">A full game or a highlight video. Make sure the link is shared so anyone with it can view.</p><input id="fLink" type="url" name="Video link 1" placeholder="https://" required></div>
+          <div class="full fr"><label class="l" for="fLink2">Second video link (Film Room Breakdown)</label><input id="fLink2" type="url" name="Video link 2" placeholder="https://"></div>
+          <div class="full fr"><label class="l" for="fLink3">Third video link (Film Room Breakdown)</label><input id="fLink3" type="url" name="Video link 3" placeholder="https://"></div>
           <div><label class="l" for="fOpp">Opponent(s) and date(s)</label><input id="fOpp" name="Opponents and dates"></div>
           <div><label class="l" for="fJersey">Jersey color in the film</label><input id="fJersey" name="Jersey color"></div>
           <div class="full"><label class="l" for="fGoals">What do you most want feedback on?</label><textarea id="fGoals" name="Goals and questions" placeholder="e.g. My route running, whether I'm ready for camps, what to work on this offseason"></textarea></div>
@@ -162,7 +165,7 @@
 </div>
 
 <footer><div class="in">
-  <p>© 2026 Lion Heart Holding Company LLC, doing business as Bet on You HQ · North Carolina</p>
+  <p>© 2026 Bet on You HQ · North Carolina</p>
   <nav aria-label="Footer"><a href="index.html">Home</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="accessibility.html">Accessibility</a></nav>
 </div></footer>
 
@@ -213,6 +216,8 @@
   // GPA must be a number from 0 to 6
   ['aGpaU','aGpaW'].forEach(id=>{const g=$(id);g.addEventListener('input',()=>{const v=parseFloat(g.value);g.setCustomValidity(g.value&&(isNaN(v)||v<0||v>6)?'Enter a GPA such as 3.4':'')})});
   const wt=$('aWt');wt.addEventListener('input',()=>{const v=parseInt(wt.value,10);wt.setCustomValidity(wt.value&&(isNaN(v)||v<90||v>450)?'Enter weight in pounds, e.g. 185':'')});
+  // Extra video links only for the Film Room Breakdown
+  if(pkg!=='film-room'&&PAID.includes(pkg))document.querySelectorAll('.fr').forEach(d=>d.hidden=true);
   // Monthly Spotlight needs no film
   if(pkg==='spotlight'){film.required=false;const st=document.querySelector('label[for=fLink] i');if(st)st.textContent='(optional)';}
 }
