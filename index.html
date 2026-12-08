@@ -134,7 +134,7 @@ p{margin:0 0 1em;max-width:66ch}a{color:inherit}
     <p>Whether this is your first look at your film or you're keeping momentum through the season, there's a path that fits.</p>
     <div class="paths">
       <article class="path"><span class="tag">New athletes</span><h3>Film evaluation</h3><p>Send your game film and get an honest breakdown of what's working, what isn't, and what to do about it.</p><a href="#packages">See evaluations</a></article>
-      <article class="path"><span class="tag">All season</span><h3>Monthly visibility</h3><p>Fresh graphics, updated highlights and steady social posts that keep your name in front of the right people.</p><a href="#packages">See monthly plan</a></article>
+      <article class="path"><span class="tag">Free</span><h3>Starter guide</h3><p>Not ready yet? Get our free step-by-step guide to making your film, profile and social accounts coach-ready.</p><a href="starter-guide.html">Read the free guide</a></article>
       <article class="path"><span class="tag">No film needed</span><h3>Monthly Spotlight</h3><p>No film review needed. Keep a polished Athlete Spotlight and a fresh graphic all season for $15 a month.</p><a data-pay="spotlight" href="request.html?pkg=spotlight">Start a Monthly Spotlight</a></article>
     </div>
   </div>
@@ -193,7 +193,7 @@ p{margin:0 0 1em;max-width:66ch}a{color:inherit}
 </section>
 
 <style>
-.pk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:28px}
+.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
 .plan{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px;display:flex;flex-direction:column}
 .plan.best{border:3px solid var(--gold);box-shadow:0 18px 40px rgba(15,61,46,.18)}
 .badge{align-self:flex-start;background:var(--gold);color:#13241c;font:700 14px Barlow,sans-serif;padding:3px 10px;border-radius:99px;margin-bottom:10px}
@@ -202,7 +202,7 @@ p{margin:0 0 1em;max-width:66ch}a{color:inherit}
 .turn{color:var(--mute);font-size:15px;margin-bottom:14px}
 .plan ul{padding-left:20px;margin:0 0 22px;flex:1}.plan li{margin-bottom:6px}
 .note{font-size:14px;color:var(--mute);margin-top:16px}
-@media(max-width:1100px){.pk{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.pk{grid-template-columns:1fr}}
+@media(max-width:900px){.pk{grid-template-columns:1fr}}
 </style>
 <section class="band" id="packages" style="padding-top:0">
   <div class="wrap">
@@ -215,9 +215,6 @@ p{margin:0 0 1em;max-width:66ch}a{color:inherit}
       <article class="plan best"><span class="badge">Most complete</span><h3>Film Room Breakdown</h3><div class="price">$100</div><div class="turn">Up to two games · about 5 business days</div>
         <ul><li>Rep-by-rep breakdown with clipped film evidence</li><li>Position-specific trait report</li><li>Drill plan for the next 30 days</li><li>Graphics pack and Athlete Spotlight</li><li>30 days of researched visibility</li></ul>
         <a class="btn gold" data-pay="film-room" href="request.html?pkg=film-room">Get the Breakdown</a></article>
-      <article class="plan"><h3>Monthly Visibility</h3><div class="price">$25<small>/month</small></div><div class="turn">Cancel any time</div>
-        <ul><li>Everything in Monthly Spotlight</li><li>Regular posts from Bet on You HQ's social accounts</li><li>Highlights shared as you send new film</li></ul>
-        <a class="btn ghost" data-pay="monthly" href="request.html?pkg=monthly">Join monthly</a></article>
       <article class="plan"><h3>Monthly Spotlight</h3><div class="price">$15<small>/month</small></div><div class="turn">No film needed · cancel any time</div>
         <ul><li>Athlete Spotlight profile page, kept up to date</li><li>One fresh athlete graphic every month</li><li>Stats, honors and measurables updated as you send them</li></ul>
         <a class="btn ghost" data-pay="spotlight" href="request.html?pkg=spotlight">Start Spotlight</a></article>
@@ -241,12 +238,13 @@ p{margin:0 0 1em;max-width:66ch}a{color:inherit}
       <p>Bet on You HQ is just getting started, and we're looking for our first group of athletes and parents. Founding families get early access, founding pricing, and a direct line to help shape what we build.</p>
       <p>Not ready for an evaluation yet? Grab the free <strong>Athlete Visibility Starter Guide</strong> — a step-by-step checklist for getting your film, profile and social accounts coach-ready.</p>
     </div>
-    <form class="guide" id="guideForm" action="https://formsubmit.co/betonyouhq@gmail.com" method="POST">
+    <form class="guide" id="guideForm" action="https://api.web3forms.com/submit" method="POST">
       <h3>Get the free starter guide</h3>
-      <input type="hidden" name="_subject" value="Starter guide signup">
-      <input type="hidden" name="_next" value="https://betonyouhq.com/starter-guide.html">
-      <input type="hidden" name="_template" value="table">
-      <input type="text" name="_honey" style="position:absolute;left:-9999px" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="access_key" value="">
+      <input type="hidden" name="from_name" value="Bet on You HQ website">
+      <input type="checkbox" name="botcheck" class="hp" style="position:absolute;left:-9999px" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="subject" value="Starter guide signup">
+      <input type="hidden" name="redirect" value="https://betonyouhq.com/starter-guide.html">
       <label for="gName">Athlete or parent name</label><input id="gName" name="Name" autocomplete="name" required>
       <label for="gEmail">Email</label><input id="gEmail" type="email" name="email" autocomplete="email" required>
       <label for="gGrad">Graduation year and position</label><input id="gGrad" name="Grad year and position" placeholder="e.g. 2028 · WR">
@@ -299,10 +297,9 @@ p{margin:0 0 1em;max-width:66ch}a{color:inherit}
     <div class="paybtns">
       <a class="btn gold" data-pay="first-look" href="request.html?pkg=first-look">First Look · $25</a>
       <a class="btn gold" data-pay="film-room" href="request.html?pkg=film-room">Film Room Breakdown · $100</a>
-      <a class="btn ghost" data-pay="monthly" href="request.html?pkg=monthly">Monthly Visibility · $25/mo</a>
       <a class="btn ghost" data-pay="spotlight" href="request.html?pkg=spotlight">Monthly Spotlight · $15/mo</a>
     </div>
-    <p class="other">Not sure which package fits? <a href="request.html">Send us a request</a> and we'll recommend one. Questions: <span class="mail">betonyouhq@gmail.com</span></p>
+    <p class="other">Not sure which package fits? <a href="request.html">Send us a request</a> and we'll recommend one.<br>Questions: <span class="mail">betonyouhq@gmail.com</span></p>
   </div>
 </section>
 

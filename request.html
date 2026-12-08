@@ -60,11 +60,12 @@
 </div></section>
 
 <div class="wrapf">
-  <form class="req" id="req" action="https://formsubmit.co/betonyouhq@gmail.com" method="POST" enctype="multipart/form-data">
-    <input type="hidden" name="_subject" id="subj" value="New athlete request">
-    <input type="hidden" name="_next" value="https://betonyouhq.com/thanks.html">
-    <input type="hidden" name="_template" value="table">
-    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <form class="req" id="req" action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="">
+      <input type="hidden" name="from_name" value="Bet on You HQ website">
+      <input type="checkbox" name="botcheck" class="hp" style="position:absolute;left:-9999px" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <input type="hidden" name="subject" id="subj" value="New athlete request">
+    <input type="hidden" name="redirect" value="https://betonyouhq.com/thanks.html">
     <input type="hidden" name="Payment status" id="payStatus" value="Not paid online">
     <input type="hidden" name="Stripe checkout session" id="session" value="">
 
@@ -87,7 +88,6 @@
         <div class="paylinks" style="margin-bottom:16px">
           <a class="btn" data-pay="first-look" href="request.html?pkg=first-look">First Look · $25</a>
           <a class="btn" data-pay="film-room" href="request.html?pkg=film-room">Film Room Breakdown · $100</a>
-          <a class="btn ghost" data-pay="monthly" href="request.html?pkg=monthly">Monthly Visibility · $25/mo</a>
           <a class="btn ghost" data-pay="spotlight" href="request.html?pkg=spotlight">Monthly Spotlight · $15/mo</a>
         </div>
         <label class="l">Not sure which package fits? <i>*</i></label>
@@ -121,13 +121,19 @@
           <div><label class="l" for="aCity">City and state <i>*</i></label><input id="aCity" name="City and state" placeholder="e.g. Raleigh, NC" required></div>
           <div><label class="l" for="aNum">Jersey number</label><input id="aNum" name="Jersey number" inputmode="numeric"></div>
           <div><label class="l" for="aPos">Primary position <i>*</i></label><select id="aPos" name="Primary position" required><option value="">Choose…</option><option>QB</option><option>RB</option><option>WR</option><option>TE</option><option>OL</option><option>DL</option><option>LB</option><option>CB</option><option>S</option><option>K / P / LS</option><option>Athlete (multiple)</option></select></div>
-          <div><label class="l" for="aPos2">Other positions played</label><input id="aPos2" name="Other positions"></div>
-          <div><label class="l" for="aHt">Height</label><input id="aHt" name="Height" placeholder="e.g. 6'1&quot;"></div>
-          <div><label class="l" for="aWt">Weight (lbs)</label><input id="aWt" name="Weight" inputmode="numeric"></div>
-          <div><label class="l" for="aGpa">GPA (optional)</label><input id="aGpa" name="GPA" inputmode="decimal"></div>
-          <div><label class="l" for="aX">X / Instagram handle</label><input id="aX" name="Social handles" placeholder="@handle"></div>
+          <div><label class="l" for="aPosB">Secondary position</label><select id="aPosB" name="Secondary position"><option value="">None / choose…</option><option>QB</option><option>RB</option><option>WR</option><option>TE</option><option>OL</option><option>DL</option><option>LB</option><option>CB</option><option>S</option><option>K / P / LS</option><option>Athlete (multiple)</option></select></div>
+          <div class="full"><label class="l" for="aPos2">Other positions played</label><input id="aPos2" name="Other positions played" placeholder="e.g. Kick returner, long snapper"></div>
+          <div><label class="l" for="aHt">Height <i>*</i></label><select id="aHt" name="Height" required><option value="">Choose…</option><option>5'1&quot;</option><option>5'2&quot;</option><option>5'3&quot;</option><option>5'4&quot;</option><option>5'5&quot;</option><option>5'6&quot;</option><option>5'7&quot;</option><option>5'8&quot;</option><option>5'9&quot;</option><option>5'10&quot;</option><option>5'11&quot;</option><option>6'0&quot;</option><option>6'1&quot;</option><option>6'2&quot;</option><option>6'3&quot;</option><option>6'4&quot;</option><option>6'5&quot;</option><option>6'6&quot;</option><option>6'7&quot;</option><option>6'8&quot;</option><option>6'9&quot;</option><option>6'10&quot;</option><option>6'11&quot;</option><option>7'0&quot;</option><option>7'1&quot;</option></select></div>
+          <div><label class="l" for="aWt">Weight (lbs) <i>*</i></label><input id="aWt" name="Weight (lbs)" inputmode="numeric" placeholder="e.g. 185" required></div>
+          <div><label class="l" for="aGpaU">Unweighted GPA</label><input id="aGpaU" name="Unweighted GPA" inputmode="decimal" placeholder="e.g. 3.4"></div>
+          <div><label class="l" for="aGpaW">Weighted GPA</label><input id="aGpaW" name="Weighted GPA" inputmode="decimal" placeholder="e.g. 3.9"></div>
+          <div><label class="l" for="aX">X (Twitter) handle</label><input id="aX" name="X handle" placeholder="@handle"></div>
+          <div><label class="l" for="aIg">Instagram handle</label><input id="aIg" name="Instagram handle" placeholder="@handle"></div>
           <div class="full"><label class="l" for="aHon">Honors, awards and key stats</label><textarea id="aHon" name="Honors and stats" placeholder="e.g. All-Conference 2026, 42 catches, 680 yards, 7 TD"></textarea></div>
-          <div class="full"><label class="l" for="aPhoto">Athlete photo (optional)</label><p class="hint">A clear game photo or headshot for your graphics. Images under 5 MB.</p><input id="aPhoto" type="file" name="attachment" accept="image/jpeg,image/png,image/webp"></div>
+          <div class="full"><label class="l" for="aPhoto">Athlete photos</label>
+            <p class="hint">Upload 1 to 3 clear photos for your graphics — a game photo and a headshot work best. Please put the athlete's name in each file name (for example, Jordan-Smith-1.jpg). No Dropbox account needed.</p>
+            <p style="margin:8px 0 12px"><a class="btn ghost" href="https://www.dropbox.com/request/rptanlxk3p887uigzo5x" target="_blank" rel="noopener" style="min-height:44px;font-size:17px">Upload photos (opens in a new tab)</a></p>
+            <select id="aPhoto" name="Photos"><option value="">Choose…</option><option>Uploaded to Dropbox</option><option>I'll email photos</option><option>No photos yet</option></select></div>
         </div>
       </fieldset>
 
@@ -163,8 +169,8 @@
 <script src="links.js"></script>
 <script>
 {
-  const PK={'first-look':'First Look · $25','film-room':'Film Room Breakdown · $100','monthly':'Monthly Visibility · $25/month','spotlight':'Monthly Spotlight · $15/month','not-sure':'Not sure - help me choose'};
-  const PAID=['first-look','film-room','monthly','spotlight'];
+  const PK={'first-look':'First Look · $25','film-room':'Film Room Breakdown · $100','spotlight':'Monthly Spotlight · $15/month','not-sure':'Not sure - help me choose'};
+  const PAID=['first-look','film-room','spotlight'];
   const q=new URLSearchParams(location.search);
   const pkg=q.get('pkg')||'';
   const sid=(q.get('session_id')||'').replace(/[^A-Za-z0-9_]/g,'');
@@ -204,10 +210,11 @@
     $('fineNote').textContent="We'll reply by email, usually within one business day.";
   }
 
+  // GPA must be a number from 0 to 6
+  ['aGpaU','aGpaW'].forEach(id=>{const g=$(id);g.addEventListener('input',()=>{const v=parseFloat(g.value);g.setCustomValidity(g.value&&(isNaN(v)||v<0||v>6)?'Enter a GPA such as 3.4':'')})});
+  const wt=$('aWt');wt.addEventListener('input',()=>{const v=parseInt(wt.value,10);wt.setCustomValidity(wt.value&&(isNaN(v)||v<90||v>450)?'Enter weight in pounds, e.g. 185':'')});
   // Monthly Spotlight needs no film
   if(pkg==='spotlight'){film.required=false;const st=document.querySelector('label[for=fLink] i');if(st)st.textContent='(optional)';}
-  const ph=$('aPhoto');
-  ph.addEventListener('change',()=>{const f=ph.files[0];ph.setCustomValidity(f&&f.size>5e6?'Please choose an image under 5 MB.':'')});
 }
 </script>
 </body>
