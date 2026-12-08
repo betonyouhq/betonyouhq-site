@@ -32,3 +32,8 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a{text-decoration:none;pa
 footer p{margin:0;max-width:62ch}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 @media print{.nav,footer,.noprint{display:none!important}.title{background:none;color:#000;padding:0 0 12px}.title p{color:#333}body{background:#fff;color:#000;font-size:12pt}.box{border-color:#999;background:#fff}a{text-decoration:none}}
+.sublinks{margin-left:auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-weight:600;font-size:15px}
+.sublinks a:not(.btn){text-decoration:none;padding:8px 0;border-bottom:3px solid transparent}
+.sublinks a:not(.btn):hover,.sublinks a[aria-current]{border-bottom-color:var(--gold)}
+.sublinks .btn{min-height:42px;padding:0 18px;font-size:17px}
+@media(max-width:700px){.sublinks{margin-left:0;width:100%;gap:14px}.sublinks .btn{display:none}}

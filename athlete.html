@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Athlete Spotlight · Bet on You HQ</title>
+<meta name="claude:search" content="An individual Athlete Spotlight profile from Bet on You HQ: a high school football athlete's position, class, school, measurables, season stats, film summary and strengths, with links to film and social accounts. Bold black and lime profile layout like a player card.">
+<meta name="description" content="Athlete Spotlight profile from Bet on You HQ.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="page.css">
+<style>
+.hero{background:#0e0f11;color:#fff;padding:clamp(32px,5vw,64px) max(5vw,16px);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),rgba(255,255,255,.05) calc(10% - 2px) 10%)}
+.hin{position:relative;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(18px,3vw,36px);align-items:center}
+.av{width:clamp(96px,14vw,150px);aspect-ratio:1;border-radius:50%;background:var(--gold);color:#0e0f11;display:grid;place-items:center;font:800 clamp(40px,6vw,64px) "Barlow Condensed",sans-serif;font-style:italic}
+.hero h1{margin:0;color:#fff}
+.meta{color:#c9ccd0;font-size:18px;margin:6px 0 0}
+.pos{display:inline-block;background:var(--gold);color:#0e0f11;font:800 18px "Barlow Condensed",sans-serif;padding:2px 10px;border-radius:4px;margin-bottom:10px}
+.jn{font:800 clamp(64px,10vw,120px) "Barlow Condensed",sans-serif;font-style:italic;color:#2a2d31;line-height:1}
+.samplebar{background:var(--gold);color:#0e0f11;text-align:center;font-weight:600;padding:8px 16px;font-size:15px}
+.wrapa{max-width:1100px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px) 64px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;margin-bottom:20px}
+.panel h2{margin-top:0;font-size:28px}
+.meas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.m{background:var(--chalk);border-radius:8px;padding:12px 14px}
+.m b{display:block;font:800 30px "Barlow Condensed",sans-serif;font-style:italic;white-space:nowrap}
+.m span{color:var(--mute);font-size:14px}
+.str{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.str li{padding-left:38px;position:relative}
+.str li::before{content:"";position:absolute;left:0;top:2px;width:24px;height:24px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-8' stroke='%230e0f11' stroke-width='3' fill='none'/%3E%3C/svg%3E") center/16px no-repeat}
+table{width:100%;border-collapse:collapse}td{padding:10px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.links{display:flex;flex-direction:column;gap:10px}
+.links .btn{width:100%}
+.missing{max-width:700px;margin:60px auto;text-align:center;padding:0 16px}
+@media(max-width:820px){.wrapa{grid-template-columns:1fr}.hin{grid-template-columns:auto minmax(0,1fr)}.jn{display:none}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="in">
+  <a class="logo" href="index.html" aria-label="Bet on You HQ home"><img src="logo.png" alt="Bet on You HQ: The Film Room" width="900" height="161"></a>
+  <nav class="sublinks" aria-label="Main"><a href="index.html#packages">Packages</a><a href="spotlights.html">Spotlights</a><a class="btn" href="index.html#contact">Start your evaluation</a></nav>
+</div></header>
+
+<div id="app"></div>
+
+<footer><div class="in">
+  <p>© 2026 Bet on You HQ · North Carolina · Evaluations are for development and education only. Bet on You HQ is not a recruiting service.</p>
+  <nav aria-label="Footer"><a href="index.html">Home</a><a href="spotlights.html">Spotlights</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></nav>
+</div></footer>
+
+<script src="athletes.js"></script>
+<script>
+{
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const safeUrl=u=>/^https:\/\//i.test(u||'')?u:'';
+  const id=new URLSearchParams(location.search).get('id')||'';
+  const a=(window.BOY_ATHLETES||[]).find(x=>x.id===id);
+  const app=document.getElementById('app');
+  if(!a){app.innerHTML='<div class="missing"><h1>Spotlight not found</h1><p>This athlete may have been moved or the link is incomplete.</p><p><a class="btn" href="spotlights.html">See all Spotlights</a></p></div>';}
+  else{
+    document.title=a.name+' · Athlete Spotlight · Bet on You HQ';
+    const ini=a.name.split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase();
+    const meas=[[a.height,'Height'],[a.weight&&a.weight+' lbs','Weight'],[a.forty&&a.forty+'s','40-yard dash'],[a.gpa,'GPA']].filter(m=>m[0]);
+    const x=a.x?'https://x.com/'+encodeURIComponent(a.x.replace(/^@/,'')):'';
+    const ig=a.instagram?'https://instagram.com/'+encodeURIComponent(a.instagram.replace(/^@/,'')):'';
+    app.innerHTML=`${a.sample?'<div class="samplebar">Sample Spotlight — this athlete is an example to show what a profile looks like.</div>':''}
+    <section class="hero"><div class="hin">
+      <span class="av" aria-hidden="true">${esc(ini)}</span>
+      <div><span class="pos">${esc(a.position)}${a.position2?' / '+esc(a.position2):''}</span><h1>${esc(a.name)}</h1>
+      <p class="meta">Class of ${esc(a.classYear)} · ${esc(a.school)} · ${esc(a.city)}${a.state?', '+esc(a.state):''}</p></div>
+      <span class="jn" aria-hidden="true">${a.jersey?'#'+esc(a.jersey):''}</span>
+    </div></section>
+    <div class="wrapa">
+      <div>
+        <div class="panel"><h2>What shows up on film</h2><p>${esc(a.summary)}</p>
+          ${a.strengths&&a.strengths.length?`<ul class="str">${a.strengths.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:''}</div>
+        ${a.stats&&a.stats.length?`<div class="panel"><h2>Stats</h2><p style="color:var(--mute);margin-top:-6px">${esc(a.statsLabel||'')}</p><table><tbody>${a.stats.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table></div>`:''}
+      </div>
+      <aside>
+        ${meas.length?`<div class="panel"><h2>Measurables</h2><div class="meas">${meas.map(m=>`<div class="m"><b>${esc(m[0])}</b><span>${m[1]}</span></div>`).join('')}</div></div>`:''}
+        <div class="panel"><h2>Film &amp; contact</h2><div class="links">
+          ${safeUrl(a.film)?`<a class="btn" href="${esc(a.film)}" target="_blank" rel="noopener">Watch film</a>`:''}
+          ${x?`<a class="btn ghost" href="${esc(x)}" target="_blank" rel="noopener">X: @${esc(a.x.replace(/^@/,''))}</a>`:''}
+          ${ig?`<a class="btn ghost" href="${esc(ig)}" target="_blank" rel="noopener">Instagram: @${esc(a.instagram.replace(/^@/,''))}</a>`:''}
+          ${a.evaluation?`<a class="btn ghost" href="${esc(a.evaluation)}">${a.sample?'Read the sample evaluation':'Read the evaluation'}</a>`:''}
+          ${!safeUrl(a.film)&&!x&&!ig&&!a.evaluation?'<p style="margin:0;color:var(--mute)">Film and contact links coming soon.</p>':''}
+        </div></div>
+        <p style="font-size:14px;color:var(--mute)">Evaluated by the Bet on You HQ film team. Stats and measurables are provided by the athlete's family.</p>
+      </aside>
+    </div>`;
+  }
+}
+</script>
+</body>
+</html>
