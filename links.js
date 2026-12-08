@@ -5,9 +5,9 @@
    straight to the request form (so the site still works).
    ============================================================ */
 window.BOY_PAY = {
-  "first-look": "",   // First Look, $25
-  "film-room":  "",   // Film Room Breakdown, $100
-  "spotlight":  ""    // Monthly Spotlight, $15/month
+  "first-look": "https://buy.stripe.com/cNieVd7019wy7ULaPL04800",   // First Look, $25
+  "film-room":  "https://buy.stripe.com/fZu9AT4RTdMOgrhe1X04801",   // Film Room Breakdown, $100
+  "spotlight":  "https://buy.stripe.com/5kQdR9gABdMO3Ev3nj04802"    // Monthly Spotlight, $15/month
 };
 /* Web3Forms access key (free at web3forms.com, sent to betonyouhq@gmail.com).
    Paste it between the quotes. It is safe to have in public code. */
