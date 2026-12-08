@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Athlete request form · Bet on You HQ</title>
+<meta name="claude:search" content="The athlete request form for Bet on You HQ, shown after a family pays for a film evaluation package. Collects parent or guardian contact details, athlete information, film links and sharing permission, and also takes general requests. Long single-column form in field green and gold.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="page.css">
+<style>
+.contact{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(24px,4vw,56px);align-items:start}
+.contact .side{position:sticky;top:96px}
+.mail{font:700 22px "Barlow Condensed",sans-serif;color:var(--gold);word-break:break-all}
+.req{background:var(--card);color:var(--ink);border-radius:12px;padding:clamp(20px,3vw,36px)}
+.req fieldset{border:0;border-top:3px solid var(--gold);margin:0 0 26px;padding:12px 0 0}
+.req legend{font:800 24px "Barlow Condensed",sans-serif;padding:0 10px 0 0}
+.req .hint{color:var(--mute);font-size:15px;margin:2px 0 6px}
+.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px}
+.f2 .full{grid-column:1/-1}
+.req label.l{display:block;font-weight:600;margin:12px 0 6px}
+.req label.l i{font-style:normal;color:#b3261e}
+.req input:not([type=radio]):not([type=checkbox]),.req select,.req textarea{width:100%;min-height:48px;font:16px Barlow,sans-serif;padding:10px 14px;border:1px solid var(--line);border-radius:6px;background:var(--chalk);color:var(--ink)}
+.req textarea{min-height:110px;resize:vertical}
+.req input[type=file]{padding:10px}
+.opts{display:grid;gap:8px;margin-top:6px}
+.opt{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:12px 14px;cursor:pointer;background:var(--chalk)}
+.opt input{width:20px;height:20px;margin-top:3px;accent-color:#0f3d2e;flex:none}
+.opt:has(input:checked){border-color:var(--gold);box-shadow:inset 0 0 0 2px var(--gold)}
+.opt b{display:block}.opt span{color:var(--mute);font-size:15px}
+.req input:focus-visible,.req select:focus-visible,.req textarea:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.hp{position:absolute;left:-9999px}
+.req .btn{width:100%;font-size:20px;min-height:54px}
+.fine{font-size:14px;color:var(--mute);margin:12px 0 0}
+@media(max-width:900px){.contact{grid-template-columns:1fr}.contact .side{position:static}}
+@media(max-width:560px){.f2{grid-template-columns:1fr}}
+
+.wrapf{max-width:900px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px) 64px}
+.req{border:1px solid var(--line)}
+.paid{display:flex;gap:14px;align-items:flex-start;background:#e7f4ec;color:#0f3d2e;border:2px solid #2f7a4f;border-radius:10px;padding:16px 18px;margin-bottom:22px}
+.paid svg{flex:none;width:30px;height:30px}
+.paid p{margin:0}
+.warn{background:light-dark(#fff7dc,#3a3110);border:2px solid var(--gold);border-radius:10px;padding:16px 18px;margin-bottom:22px}
+.warn p{margin:0 0 10px}
+.pkgline{font:800 26px "Barlow Condensed",sans-serif;margin:4px 0 0}
+.paylinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.paylinks .btn{min-height:44px;font-size:17px;padding:0 16px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="nav"><div class="in">
+  <a class="logo" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#f2b705"/><path d="M11 12h10a5 5 0 0 1 0 10h-10zm0 10h11a5 5 0 0 1 0 10H11z" fill="none" stroke="#0f3d2e" stroke-width="3.4"/></svg>Bet on You HQ</a>
+  <a class="back" href="index.html">← Back to home</a>
+</div></header>
+
+<section class="title"><div class="in">
+  <h1 id="ttl">Tell us about your athlete</h1>
+  <p id="sub">This takes about 5 minutes. Have your film link ready.</p>
+</div></section>
+
+<div class="wrapf">
+  <form class="req" id="req" action="https://formsubmit.co/betonyouhq@gmail.com" method="POST" enctype="multipart/form-data">
+    <input type="hidden" name="_subject" id="subj" value="New athlete request">
+    <input type="hidden" name="_next" value="https://betonyouhq.com/thanks.html">
+    <input type="hidden" name="_template" value="table">
+    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <input type="hidden" name="Payment status" id="payStatus" value="Not paid online">
+    <input type="hidden" name="Stripe checkout session" id="session" value="">
+
+    <fieldset>
+      <legend>1. Your package</legend>
+
+      <div class="paid" id="paidBox" hidden>
+        <svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#2f7a4f"/><path d="M8 15.5l4.5 4.5L22 10.5" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+        <div><p><strong>Payment received — thank you!</strong></p><p class="pkgline" id="paidPkg"></p><p>Finish this form so we can start on your film.</p></div>
+      </div>
+
+      <div class="warn" id="unpaidBox" hidden>
+        <p class="pkgline" id="unpaidPkg"></p>
+        <p id="unpaidMsg"></p>
+        <div class="paylinks" id="unpaidPay"></div>
+      </div>
+
+      <div id="otherBox" hidden>
+        <p class="hint">Paying for a package? Check out first, and you'll come back here automatically.</p>
+        <div class="paylinks" style="margin-bottom:16px">
+          <a class="btn" data-pay="first-look" href="request.html?pkg=first-look">First Look · $25</a>
+          <a class="btn" data-pay="film-room" href="request.html?pkg=film-room">Film Room Breakdown · $100</a>
+          <a class="btn ghost" data-pay="monthly" href="request.html?pkg=monthly">Monthly Visibility · $25/mo</a>
+          <a class="btn ghost" data-pay="spotlight" href="request.html?pkg=spotlight">Monthly Spotlight · $15/mo</a>
+        </div>
+        <label class="l">Not sure which package fits? <i>*</i></label>
+        <div class="opts" id="otherOpts">
+          <label class="opt"><input type="radio" name="Request type" value="Not sure - help me choose"><div><b>Not sure yet</b><span>We'll recommend a package after we see your film</span></div></label>
+        </div>
+      </div>
+      <input type="hidden" name="Package" id="pkgField" value="">
+    </fieldset>
+
+      <fieldset>
+        <legend>2. Your contact information</legend>
+        <p class="hint">If the athlete is under 18, a parent or guardian must fill out this section. Use the same email you paid with so we can match your order.</p>
+        <div class="f2">
+          <div class="full"><label class="l">I am the… <i>*</i></label>
+            <div class="opts"><label class="opt"><input type="radio" name="Submitted by" value="Parent or guardian" required><div><b>Parent or guardian</b></div></label><label class="opt"><input type="radio" name="Submitted by" value="Athlete (18 or older)"><div><b>Athlete, 18 or older</b></div></label></div></div>
+          <div><label class="l" for="cName">Your full name <i>*</i></label><input id="cName" name="Contact name" autocomplete="name" required></div>
+          <div><label class="l" for="cRel">Relationship to athlete</label><input id="cRel" name="Relationship" placeholder="e.g. Mother, Father, Guardian, Self"></div>
+          <div><label class="l" for="cEmail">Email <i>*</i></label><input id="cEmail" type="email" name="email" autocomplete="email" required></div>
+          <div><label class="l" for="cPhone">Phone</label><input id="cPhone" type="tel" name="Phone" autocomplete="tel"></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. Athlete information</legend>
+        <div class="f2">
+          <div><label class="l" for="aFirst">Athlete first name <i>*</i></label><input id="aFirst" name="Athlete first name" required></div>
+          <div><label class="l" for="aLast">Athlete last name <i>*</i></label><input id="aLast" name="Athlete last name" required></div>
+          <div><label class="l" for="aGrad">Graduation year <i>*</i></label><select id="aGrad" name="Graduation year" required><option value="">Choose…</option><option>2027</option><option>2028</option><option>2029</option><option>2030</option><option>2031</option><option>Other</option></select></div>
+          <div><label class="l" for="aSchool">High school <i>*</i></label><input id="aSchool" name="High school" required></div>
+          <div><label class="l" for="aCity">City and state <i>*</i></label><input id="aCity" name="City and state" placeholder="e.g. Raleigh, NC" required></div>
+          <div><label class="l" for="aNum">Jersey number</label><input id="aNum" name="Jersey number" inputmode="numeric"></div>
+          <div><label class="l" for="aPos">Primary position <i>*</i></label><select id="aPos" name="Primary position" required><option value="">Choose…</option><option>QB</option><option>RB</option><option>WR</option><option>TE</option><option>OL</option><option>DL</option><option>LB</option><option>CB</option><option>S</option><option>K / P / LS</option><option>Athlete (multiple)</option></select></div>
+          <div><label class="l" for="aPos2">Other positions played</label><input id="aPos2" name="Other positions"></div>
+          <div><label class="l" for="aHt">Height</label><input id="aHt" name="Height" placeholder="e.g. 6'1&quot;"></div>
+          <div><label class="l" for="aWt">Weight (lbs)</label><input id="aWt" name="Weight" inputmode="numeric"></div>
+          <div><label class="l" for="aGpa">GPA (optional)</label><input id="aGpa" name="GPA" inputmode="decimal"></div>
+          <div><label class="l" for="aX">X / Instagram handle</label><input id="aX" name="Social handles" placeholder="@handle"></div>
+          <div class="full"><label class="l" for="aHon">Honors, awards and key stats</label><textarea id="aHon" name="Honors and stats" placeholder="e.g. All-Conference 2026, 42 catches, 680 yards, 7 TD"></textarea></div>
+          <div class="full"><label class="l" for="aPhoto">Athlete photo (optional)</label><p class="hint">A clear game photo or headshot for your graphics. Images under 5 MB.</p><input id="aPhoto" type="file" name="attachment" accept="image/jpeg,image/png,image/webp"></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>4. Film</legend>
+        <div class="f2">
+          <div class="full"><label class="l" for="fLink">Film link (Hudl, YouTube or Google Drive) <i>*</i></label><p class="hint">Make sure the link is shared so anyone with it can view.</p><input id="fLink" type="url" name="Film link" placeholder="https://" required></div>
+          <div class="full"><label class="l" for="fLink2">Second game link (Film Room Breakdown)</label><input id="fLink2" type="url" name="Second film link" placeholder="https://"></div>
+          <div><label class="l" for="fOpp">Opponent(s) and date(s)</label><input id="fOpp" name="Opponents and dates"></div>
+          <div><label class="l" for="fJersey">Jersey color in the film</label><input id="fJersey" name="Jersey color"></div>
+          <div class="full"><label class="l" for="fGoals">What do you most want feedback on?</label><textarea id="fGoals" name="Goals and questions" placeholder="e.g. My route running, whether I'm ready for camps, what to work on this offseason"></textarea></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>5. Permissions</legend>
+        <label class="l">May we share the athlete's graphics and Spotlight on Bet on You HQ's website and social media? <i>*</i></label>
+        <div class="opts"><label class="opt"><input type="radio" name="Permission to share publicly" value="Yes" required><div><b>Yes, you may share them</b></div></label><label class="opt"><input type="radio" name="Permission to share publicly" value="No"><div><b>No, keep them private</b><span>You'll still receive everything in your package</span></div></label></div>
+        <label class="l" for="hear">How did you hear about us?</label><input id="hear" name="Heard about us from">
+        <label class="opt" style="margin-top:18px"><input type="checkbox" name="Agreed to terms" value="Yes" required><div><b>I agree to the <a href="terms.html" target="_blank">Terms of Service</a> and <a href="privacy.html" target="_blank">Privacy Policy</a>.</b><span>I understand Bet on You HQ is not a recruiting service and does not guarantee recruiting outcomes. If the athlete is under 18, I am their parent or legal guardian.</span></div></label>
+      </fieldset>
+
+      <button class="btn gold" type="submit">Submit my request</button>
+      <p class="fine" id="fineNote">We'll confirm by email once we receive your request.</p>
+    </form>
+</div>
+
+<footer><div class="in">
+  <p>© 2026 Lion Heart Holding Company LLC, doing business as Bet on You HQ · North Carolina</p>
+  <nav aria-label="Footer"><a href="index.html">Home</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="accessibility.html">Accessibility</a></nav>
+</div></footer>
+
+<script src="links.js"></script>
+<script>
+{
+  const PK={'first-look':'First Look · $25','film-room':'Film Room Breakdown · $100','monthly':'Monthly Visibility · $25/month','spotlight':'Monthly Spotlight · $15/month','not-sure':'Not sure - help me choose'};
+  const PAID=['first-look','film-room','monthly','spotlight'];
+  const q=new URLSearchParams(location.search);
+  const pkg=q.get('pkg')||'';
+  const sid=(q.get('session_id')||'').replace(/[^A-Za-z0-9_]/g,'');
+  const $=id=>document.getElementById(id);
+  const pay=window.BOY_PAY||{};
+  const film=$('fLink');
+
+  if(PAID.includes(pkg)){
+    $('pkgField').value=PK[pkg];
+    $('subj').value='New request: '+PK[pkg];
+    if(sid){
+      $('paidBox').hidden=false;$('paidPkg').textContent=PK[pkg];
+      $('payStatus').value='Paid online (Stripe)';$('session').value=sid;
+      $('ttl').textContent='Payment received. Now tell us about your athlete.';
+    }else if((pay[pkg]||'').trim()){
+      $('unpaidBox').hidden=false;$('unpaidPkg').textContent=PK[pkg];
+      $('unpaidMsg').textContent="It looks like checkout wasn't finished. Please pay first, and you'll come right back to this form.";
+      const a=document.createElement('a');a.className='btn';a.href=pay[pkg];a.textContent='Pay for '+PK[pkg];$('unpaidPay').appendChild(a);
+      $('payStatus').value='NOT PAID - checkout not completed';
+    }else{
+      $('unpaidBox').hidden=false;$('unpaidPkg').textContent=PK[pkg];
+      $('unpaidMsg').textContent="Fill out the form below. We'll email you payment instructions after we review your film.";
+      $('fineNote').textContent="You won't be charged yet. We'll email payment instructions after we review your film.";
+    }
+  }else{
+    $('otherBox').hidden=false;
+    $('ttl').textContent='Send us a request';
+    $('sub').textContent="Tell us what you're looking for and we'll reply with a recommendation and price.";
+    const radios=[...document.querySelectorAll('#otherOpts input')];
+    radios[0].required=true;
+    const map={'not-sure':0};
+    if(pkg in map)radios[map[pkg]].checked=true;
+    const sync=()=>{const r=radios.find(x=>x.checked);$('pkgField').value=r?r.value:'';$('subj').value='New request: '+(r?r.value:'general');
+      // Film is optional for Spotlight-only requests
+      film.required=!(r&&r.value.startsWith('Spotlight'));};
+    radios.forEach(r=>r.addEventListener('change',sync));sync();
+    $('fineNote').textContent="We'll reply by email, usually within one business day.";
+  }
+
+  // Monthly Spotlight needs no film
+  if(pkg==='spotlight'){film.required=false;const st=document.querySelector('label[for=fLink] i');if(st)st.textContent='(optional)';}
+  const ph=$('aPhoto');
+  ph.addEventListener('change',()=>{const f=ph.files[0];ph.setCustomValidity(f&&f.size>5e6?'Please choose an image under 5 MB.':'')});
+}
+</script>
+</body>
+</html>
