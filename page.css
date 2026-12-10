@@ -38,4 +38,6 @@ footer p{margin:0;max-width:62ch}
 .sublinks .btn{min-height:42px;padding:0 18px;font-size:17px}
 @media(max-width:700px){.sublinks{margin-left:0;width:100%;gap:14px}.sublinks .btn{display:none}}
 
-.social{display:flex;gap:10px;margin-top:14px}.social a{width:44px;height:44px;border-radius:50%;background:#1c1f22;display:grid;place-items:center;padding:0;border:0}.social a:hover{background:var(--gold)}.social svg{width:20px;height:20px;fill:#eeefef}.social a:hover svg{fill:#0e0f11}
+.social{display:flex;gap:10px;margin-top:14px;justify-content:flex-end}.social a{width:44px;height:44px;border-radius:50%;background:var(--gold);display:grid;place-items:center;padding:0;border:0}.social a:hover{background:#fff}.social svg{width:20px;height:20px;fill:#0e0f11}.social a:hover svg{fill:#0e0f11}
+.foot-r{display:flex;flex-direction:column;align-items:flex-end;gap:6px;margin-left:auto}
+@media(max-width:700px){.foot-r{align-items:flex-start;margin-left:0}.social{justify-content:flex-start}}
