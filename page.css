@@ -37,3 +37,5 @@ footer p{margin:0;max-width:62ch}
 .sublinks a:not(.btn):hover,.sublinks a[aria-current]{border-bottom-color:var(--gold)}
 .sublinks .btn{min-height:42px;padding:0 18px;font-size:17px}
 @media(max-width:700px){.sublinks{margin-left:0;width:100%;gap:14px}.sublinks .btn{display:none}}
+
+.social{display:flex;gap:10px;margin-top:14px}.social a{width:44px;height:44px;border-radius:50%;background:#1c1f22;display:grid;place-items:center;padding:0;border:0}.social a:hover{background:var(--gold)}.social svg{width:20px;height:20px;fill:#eeefef}.social a:hover svg{fill:#0e0f11}
