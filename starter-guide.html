@@ -26,6 +26,7 @@
 .cta p{color:#c9ccd0}
 @media(max-width:640px){.grid{grid-template-columns:1fr}}
 </style>
+<script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"6f99c8733c2882b14db2bdefb68ddee5"})});</script>
 </head>
 <body>
 <header class="nav"><div class="in">
@@ -45,13 +46,14 @@
   <section class="chap"><span class="k">Step 1</span><h2>Get your film coach-ready</h2>
     <p>Film is the first thing a coach checks. Keep two kinds ready:</p>
     <div class="grid">
-      <div class="box"><h3 style="margin-top:0">Highlight film</h3><ul><li>Keep it to about 3 to 5 minutes</li><li>Put your best 5 to 8 plays first</li><li>Mark yourself before each play with a circle or arrow</li><li>Start with a title card: name, position, grad year, school, height, weight, jersey number</li><li>Update it during the season as you get new plays</li></ul></div>
+      <div class="box"><h3 style="margin-top:0">Highlight film</h3><ul><li>Keep it under 5 minutes</li><li>Put your best 5 to 8 plays first</li><li>Mark yourself before each play with a circle or arrow</li><li>Start with a title card: name, position, grad year, school, height, weight, jersey number</li><li>Update it during the season as you get new plays</li></ul></div>
       <div class="box"><h3 style="margin-top:0">Full-game film</h3><ul><li>Have at least one or two complete games ready</li><li>Coaches use full games to see effort, consistency and every rep, not just the best ones</li><li>Pick games against your strongest opponents</li></ul></div>
     </div>
+    <div class="box"><h3 style="margin-top:0">How to share your film with coaches</h3><p><strong>Don't send a Hudl link.</strong> Hudl videos often start with an ad, and coaches won't wait for it. Instead:</p><ul><li><strong>Upload to YouTube</strong> (set it to Public or Unlisted) and send that link</li><li><strong>Or post it natively</strong> by uploading the video file directly to X or Instagram, so it plays right in the feed</li></ul></div>
   </section>
 
   <section class="chap"><span class="k">Step 2</span><h2>Build one complete profile</h2>
-    <p>Pick one main place, such as your Hudl profile, and make it complete. Then use the same information everywhere else.</p>
+    <p>Keep all your recruiting information in one place, such as your pinned post on X or a recruiting profile, and make it complete. Then use the same information everywhere else.</p>
     <ul>
       <li><strong>Basics:</strong> full name, position(s), grad year, high school, city and state</li>
       <li><strong>Measurables:</strong> height and weight, plus any verified times or testing numbers (only list numbers you can back up)</li>
@@ -84,7 +86,7 @@ Coach [Last name],
 
 My name is Jordan Smith, a 2028 wide receiver at Central High School in City, ST. I'm 6'1", 175 lbs with a 3.6 GPA. I'm very interested in [School] because [one specific reason].
 
-Highlight film: [link]
+Highlight film (YouTube): [link]
 Full game vs. [opponent]: [link]
 
 This season: [one or two stats or honors].
@@ -140,7 +142,7 @@ Jordan Smith
 
 <script>
 {
-  const items=['Highlight film is 3–5 minutes with my best plays first','I am marked before every play','At least one full game is ready to share','One complete profile (Hudl or similar) with measurables and contact info','Clear, recent photo','X account with simple handle, clear photo and pinned film post','Following programs I am interested in','Coach email template personalized and ready','A list of coaches I have contacted and the date','Academic eligibility checked with my school counselor','Head coach knows my goals and is willing to be a contact'];
+  const items=['Highlight film is under 5 minutes with my best plays first','I am marked before every play','At least one full game is ready to share','Film uploaded to YouTube or posted natively (no Hudl links)','One complete recruiting profile with measurables and contact info','Clear, recent photo','X account with simple handle, clear photo and pinned film post','Following programs I am interested in','Coach email template personalized and ready','A list of coaches I have contacted and the date','Academic eligibility checked with my school counselor','Head coach knows my goals and is willing to be a contact'];
   const ul=document.getElementById('check');let saved={};
   try{saved=JSON.parse(localStorage.getItem('boy-check')||'{}')}catch(e){}
   ul.innerHTML=items.map((t,i)=>'<li><input type="checkbox" id="c'+i+'"'+(saved[i]?' checked':'')+'><label for="c'+i+'">'+t+'</label></li>').join('');
