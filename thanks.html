@@ -15,7 +15,7 @@
 <body>
 <header class="nav"><div class="in">
   <a class="logo" href="index.html" aria-label="Bet on You HQ home"><img src="logo.png" alt="Bet on You HQ: The Film Room" width="900" height="161"></a>
-  <nav class="sublinks" aria-label="Main"><a href="index.html#packages">Packages</a><a href="spotlights.html">Spotlights</a><a class="btn" href="index.html#contact">Start your evaluation</a></nav>
+  <nav class="sublinks" aria-label="Main"><a href="index.html#packages">Packages</a><a href="radar.html">On the Radar</a><a class="btn" href="index.html#contact">Start your evaluation</a></nav>
 </div></header>
 <section class="title"><div class="in">
   <h1>Request received. Let's go to work.</h1>
@@ -26,10 +26,17 @@
   <ol>
     <li><strong>We check your film and details,</strong> usually within 1 business day, to make sure we have enough footage to evaluate. If we need more, we'll email you.</li>
     <li><strong>Your evaluation begins.</strong> If you paid at checkout, there's nothing else to do. For other requests, we'll email you a recommendation, price and payment instructions.</li>
-    <li><strong>Your results arrive by email</strong> — evaluation, graphics and Spotlight — within the turnaround for your package.</li>
+    <li><strong>Your results arrive by email</strong> — evaluation, graphics and On the Radar profile — within the turnaround for your package.</li>
   </ol>
   <div class="box"><p>Didn't get an email from us within 1 business day? Check your spam folder, then email <strong>betonyouhq@gmail.com</strong>.</p></div>
-  <p>While you wait, work through our free <a href="starter-guide.html">Athlete Visibility Starter Guide</a>.</p>
+  <div class="box" id="radarOffer" style="border-left-color:#bfdc03">
+    <h3 style="margin-top:0">Your first 30 days On the Radar are free</h3>
+    <p>Your evaluation is just the start. With <strong>On the Radar Monthly</strong>, your athlete's profile stays up to date with a fresh graphic and a social media feature every month. Because you purchased an evaluation, your first 30 days are free — then $15/month, cancel any time. <em>Already added it at checkout? You're all set.</em></p>
+    <p><a class="btn" data-pay="radar-trial" href="request.html?pkg=spotlight">Claim 30 days free</a></p>
+  </div>
+  <div class="box" id="radarDone" hidden style="border-left-color:#bfdc03"><h3 style="margin-top:0">You're On the Radar!</h3><p>Your On the Radar Monthly plan is set up, and your first 30 days are free. We'll email you about your profile and first graphic.</p></div>
+  <script>try{if(new URLSearchParams(location.search).get('radar')==='1'){document.getElementById('radarOffer').hidden=true;document.getElementById('radarDone').hidden=false;}}catch(e){}</script>
+  <p>While you wait, work through our free <a href="starter-guide.html">Recruiting Playbook</a>.</p>
   <p><a class="btn" href="index.html">Back to home</a></p>
 </main>
 <footer><div class="in">
@@ -39,7 +46,8 @@
     <a href="https://www.instagram.com/betonyouhq" target="_blank" rel="noopener" aria-label="Bet on You HQ on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM12 4c2.6 0 2.9 0 3.9.1 2.7.1 3.9 1.4 4 4 .1 1 .1 1.3.1 3.9s0 2.9-.1 3.9c-.1 2.6-1.3 3.9-4 4-1 .1-1.3.1-3.9.1s-2.9 0-3.9-.1c-2.7-.1-3.9-1.4-4-4C4 14.9 4 14.6 4 12s0-2.9.1-3.9c.1-2.6 1.3-3.9 4-4C9.1 4 9.4 4 12 4zm0-1.7c-2.6 0-3 0-4 .1-3.6.2-5.6 2.2-5.8 5.8-.1 1-.1 1.4-.1 4s0 3 .1 4c.2 3.6 2.2 5.6 5.8 5.8 1 .1 1.4.1 4 .1s3 0 4-.1c3.6-.2 5.6-2.2 5.8-5.8.1-1 .1-1.4.1-4s0-3-.1-4c-.2-3.6-2.2-5.6-5.8-5.8-1-.1-1.4-.1-4-.1z"/></svg></a>
     <a href="https://www.facebook.com/betonyouhq" target="_blank" rel="noopener" aria-label="Bet on You HQ on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg></a>
       </div></div>
-  <nav aria-label="Footer"><a href="index.html">Home</a><a href="spotlights.html">Spotlights</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="accessibility.html">Accessibility</a></nav>
+  <nav aria-label="Footer"><a href="index.html">Home</a><a href="radar.html">On the Radar</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="accessibility.html">Accessibility</a></nav>
 </div></footer>
+<script src="links.js"></script>
 </body>
 </html>

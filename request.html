@@ -48,6 +48,8 @@
 .paylinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 .paylinks .btn{min-height:44px;font-size:17px;padding:0 16px}
 [hidden]{display:none!important}
+.upsell{background:light-dark(#f4f9d9,#23270f);border:2px dashed var(--gold);border-radius:10px;padding:12px 16px;margin:-8px 0 22px;font-size:15px}
+.upsell a{font-weight:700;color:inherit;border-bottom:3px solid var(--gold);text-decoration:none}
 </style>
 <script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"6f99c8733c2882b14db2bdefb68ddee5"})});</script>
 </head>
@@ -71,6 +73,7 @@
     <input type="hidden" name="redirect" value="https://betonyouhq.com/thanks.html">
     <input type="hidden" name="Payment status" id="payStatus" value="Not paid online">
     <input type="hidden" name="Stripe checkout session" id="session" value="">
+    <input type="hidden" name="Add-on" id="addonField" value="None">
 
     <fieldset>
       <legend>1. Your package</legend>
@@ -91,7 +94,7 @@
         <div class="paylinks" style="margin-bottom:16px">
           <a class="btn" data-pay="first-look" href="request.html?pkg=first-look">First Look · $25</a>
           <a class="btn" data-pay="film-room" href="request.html?pkg=film-room">Film Room Breakdown · $100</a>
-          <a class="btn ghost" data-pay="spotlight" href="request.html?pkg=spotlight">Monthly Spotlight · $15/mo</a>
+          <a class="btn ghost" data-pay="spotlight" href="request.html?pkg=spotlight">On the Radar Monthly · $15/mo</a>
         </div>
         <label class="l">Not sure which package fits? <i>*</i></label>
         <div class="opts" id="otherOpts">
@@ -154,7 +157,7 @@
 
       <fieldset>
         <legend>5. Permissions</legend>
-        <label class="l">May we share the athlete's graphics and Spotlight on Bet on You HQ's website and social media? <i>*</i></label>
+        <label class="l">May we share the athlete's graphics and On the Radar profile on Bet on You HQ's website and social media? <i>*</i></label>
         <div class="opts"><label class="opt"><input type="radio" name="Permission to share publicly" value="Yes" required><div><b>Yes, you may share them</b></div></label><label class="opt"><input type="radio" name="Permission to share publicly" value="No"><div><b>No, keep them private</b><span>You'll still receive everything in your package</span></div></label></div>
         <label class="l" for="hear">How did you hear about us?</label><input id="hear" name="Heard about us from">
         <label class="opt" style="margin-top:18px"><input type="checkbox" name="Agreed to terms" value="Yes" required><div><b>I agree to the <a href="terms.html" target="_blank">Terms of Service</a> and <a href="privacy.html" target="_blank">Privacy Policy</a>.</b><span>I understand Bet on You HQ is not a recruiting service and does not guarantee recruiting outcomes. If the athlete is under 18, I am their parent or legal guardian.</span></div></label>
@@ -178,7 +181,7 @@
 <script src="links.js"></script>
 <script>
 {
-  const PK={'first-look':'First Look · $25','film-room':'Film Room Breakdown · $100','spotlight':'Monthly Spotlight · $15/month','not-sure':'Not sure - help me choose'};
+  const PK={'first-look':'First Look · $25','film-room':'Film Room Breakdown · $100','spotlight':'On the Radar Monthly · $15/month','not-sure':'Not sure - help me choose'};
   const PAID=['first-look','film-room','spotlight'];
   const q=new URLSearchParams(location.search);
   const pkg=q.get('pkg')||'';
@@ -193,6 +196,8 @@
     if(sid){
       $('paidBox').hidden=false;$('paidPkg').textContent=PK[pkg];
       $('payStatus').value='Paid online (Stripe)';$('session').value=sid;
+      if(q.get('radar')==='1'){$('paidPkg').textContent=PK[pkg]+' + On the Radar Monthly';$('addonField').value='On the Radar Monthly (first month free)';}
+      else if(pkg!=='spotlight'&&(pay['radar-trial']||'').trim()){const o=document.createElement('p');o.className='upsell';o.innerHTML='<strong>Keep your athlete On the Radar:</strong> your first 30 days of On the Radar Monthly are free with your evaluation — an updated profile, a fresh graphic and a social media feature every month, then $15/month. <a href="'+pay['radar-trial'].replace(/"/g,'')+'" target="_blank" rel="noopener">Claim 30 days free</a>';$('paidBox').after(o);}
       $('ttl').textContent='Payment received. Now tell us about your athlete.';
     }else if((pay[pkg]||'').trim()){
       $('unpaidBox').hidden=false;$('unpaidPkg').textContent=PK[pkg];
@@ -224,7 +229,7 @@
   const wt=$('aWt');wt.addEventListener('input',()=>{const v=parseInt(wt.value,10);wt.setCustomValidity(wt.value&&(isNaN(v)||v<90||v>450)?'Enter weight in pounds, e.g. 185':'')});
   // Extra video links only for the Film Room Breakdown
   if(pkg!=='film-room'&&PAID.includes(pkg))document.querySelectorAll('.fr').forEach(d=>d.hidden=true);
-  // Monthly Spotlight needs no film
+  // On the Radar Monthly needs no film
   if(pkg==='spotlight'){film.required=false;const st=document.querySelector('label[for=fLink] i');if(st)st.textContent='(optional)';}
 }
 </script>

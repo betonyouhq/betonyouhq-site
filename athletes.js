@@ -1,10 +1,10 @@
 /* ============================================================
-   Bet on You HQ — Athlete Spotlights
+   Bet on You HQ — On the Radar
    Add one { ... } block per athlete. Copy the sample below and
    change the details. "id" must be unique, lowercase, no spaces
    (it becomes the page address: athlete.html?id=hayden-cole).
    Set sample: true only for the demo athlete; delete it once
-   you have real Spotlights.
+   you have real On the Radar athletes.
    ============================================================ */
 window.BOY_ATHLETES = [
   {

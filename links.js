@@ -7,7 +7,13 @@
 window.BOY_PAY = {
   "first-look": "https://buy.stripe.com/cNieVd7019wy7ULaPL04800",   // First Look, $25
   "film-room":  "https://buy.stripe.com/fZu9AT4RTdMOgrhe1X04801",   // Film Room Breakdown, $100
-  "spotlight":  "https://buy.stripe.com/5kQdR9gABdMO3Ev3nj04802"    // Monthly Spotlight, $15/month
+  "spotlight":  "https://buy.stripe.com/5kQdR9gABdMO3Ev3nj04802",   // On the Radar Monthly, $15/month
+  /* Combined checkouts used when the "Add On the Radar Monthly" box is ticked.
+     While these are empty, the add-on boxes stay hidden. */
+  "first-look-radar": "https://buy.stripe.com/aFa00j7012463EvcXT04803",   // First Look $25 + On the Radar Monthly (first month free)
+  "film-room-radar":  "https://buy.stripe.com/7sY9AT845eQSb6Xf6104804",   // Film Room Breakdown $100 + On the Radar Monthly (first month free)
+  /* On the Radar Monthly with the first 30 days free, offered only after an evaluation purchase */
+  "radar-trial": "https://buy.stripe.com/6oU28r9898su2ArbTP04805"
 };
 /* Web3Forms access key (free at web3forms.com, sent to betonyouhq@gmail.com).
    Paste it between the quotes. It is safe to have in public code. */
@@ -19,6 +25,22 @@ document.addEventListener('DOMContentLoaded', function () {
     var key = a.getAttribute('data-pay');
     var url = (window.BOY_PAY[key] || '').trim();
     a.setAttribute('href', url || ('request.html?pkg=' + key));
+  });
+  /* "Add On the Radar Monthly" boxes: data-addon="first-look" etc.
+     Ticking one switches that package's pay buttons to the combined checkout. */
+  document.querySelectorAll('[data-addon]').forEach(function (box) {
+    var key = box.getAttribute('data-addon');
+    var combo = (window.BOY_PAY[key + '-radar'] || '').trim();
+    var wrap = box.closest('.addon');
+    if (!combo) { if (wrap) wrap.hidden = true; return; }
+    if (wrap) wrap.hidden = false;
+    var sync = function () {
+      document.querySelectorAll('[data-addon="' + key + '"]').forEach(function (b) { b.checked = box.checked; });
+      document.querySelectorAll('[data-pay="' + key + '"]').forEach(function (a) {
+        a.setAttribute('href', box.checked ? combo : ((window.BOY_PAY[key] || '').trim() || ('request.html?pkg=' + key)));
+      });
+    };
+    box.addEventListener('change', sync);
   });
   document.querySelectorAll('input[name="access_key"]').forEach(function (i) {
     i.value = (window.BOY_FORM_KEY || '').trim();
