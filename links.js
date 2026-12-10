@@ -13,7 +13,10 @@ window.BOY_PAY = {
   "first-look-radar": "https://buy.stripe.com/aFa00j7012463EvcXT04803",   // First Look $25 + On the Radar Monthly (first month free)
   "film-room-radar":  "https://buy.stripe.com/7sY9AT845eQSb6Xf6104804",   // Film Room Breakdown $100 + On the Radar Monthly (first month free)
   /* On the Radar Monthly with the first 30 days free, offered only after an evaluation purchase */
-  "radar-trial": "https://buy.stripe.com/6oU28r9898su2ArbTP04805"
+  "radar-trial": "https://buy.stripe.com/6oU28r9898su2ArbTP04805",
+  /* Recruiting Command Center (Claude skill) */
+  "cc-skill": "https://buy.stripe.com/5kQfZh0BD5gi6QHf6104806",          // Recruiting Command Center skill, $29
+  "cc-skill-setup": "https://buy.stripe.com/7sY3cv4RT4cecb1ga504807"     // Skill $29 + We'll Set It Up For You $49
 };
 /* Web3Forms access key (free at web3forms.com, sent to betonyouhq@gmail.com).
    Paste it between the quotes. It is safe to have in public code. */
@@ -24,7 +27,8 @@ document.addEventListener('DOMContentLoaded', function () {
   document.querySelectorAll('[data-pay]').forEach(function (a) {
     var key = a.getAttribute('data-pay');
     var url = (window.BOY_PAY[key] || '').trim();
-    a.setAttribute('href', url || ('request.html?pkg=' + key));
+    var fallback = key.indexOf('cc-') === 0 ? 'mailto:betonyouhq@gmail.com?subject=Recruiting%20Command%20Center' : ('request.html?pkg=' + key);
+    a.setAttribute('href', url || fallback);
   });
   /* "Add On the Radar Monthly" boxes: data-addon="first-look" etc.
      Ticking one switches that package's pay buttons to the combined checkout. */
