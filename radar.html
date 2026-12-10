@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>On the Radar · Bet on You HQ</title>
-<meta name="claude:search" content="On the Radar directory for Bet on You HQ: high school football players broken down by the Bet on You HQ film team. Visitors filter by state, position and graduation class and open each player's On the Radar profile. Black and lime card grid in the style of the Bet on You HQ logo.">
-<meta name="description" content="Browse high school football athletes evaluated by Bet on You HQ. Filter by state, position and class.">
+<meta name="claude:search" content="On the Radar directory for Bet on You HQ: high school football players broken down by the Bet on You HQ film team. Opens with a section for college coaches. Visitors filter by state, position, graduation class and GPA and open each player's On the Radar profile. Black and lime card grid in the style of the Bet on You HQ logo.">
+<meta name="description" content="College coaches: browse high school football athletes whose film was reviewed by Bet on You HQ. Filter by state, position, class and GPA.">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,7 +35,19 @@
 .empty{padding:40px;text-align:center;color:var(--mute);background:var(--card);border:1px dashed var(--line);border-radius:12px}
 .cta{background:#0e0f11;color:#fff;border-radius:12px;padding:28px;margin-top:36px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
 .cta h2{margin:0;color:#fff}.cta p{margin:6px 0 0;color:#c9ccd0}
-@media(max-width:600px){.count{margin-left:0;width:100%}.filters label,.filters select{width:100%}}
+.radar-hero .in{max-width:1240px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 48px;align-items:center}
+.radar-hero .eyebrow{font:800 16px "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.radar-hero h1{margin:4px 0 6px}
+.radar-hero .rh-tag{font:800 italic clamp(24px,3vw,32px)/1.1 "Barlow Condensed",sans-serif;color:var(--gold);margin:0 0 10px}
+.radar-hero .rh-l p:last-child{margin:0}
+.rh-r{background:#1a1c1f;border-left:5px solid var(--gold);border-radius:12px;padding:22px 24px}
+@media(max-width:820px){.radar-hero .in{grid-template-columns:1fr}}
+.coach-r{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.coach-r li{padding-left:28px;position:relative;color:#c9ccd0}
+.coach-r li::before{content:"";position:absolute;left:0;top:6px;width:16px;height:16px;border-radius:50%;background:var(--gold)}
+.coach-r strong{color:#fff}.coach-r a{color:var(--gold)}
+.coach-note{margin:14px 0 0;font-size:14px;color:#8d9297}
+@media(max-width:820px){@media(max-width:600px){.count{margin-left:0;width:100%}.filters label,.filters select{width:100%}}
 </style>
 <script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"6f99c8733c2882b14db2bdefb68ddee5"})});</script>
 </head>
@@ -45,9 +57,21 @@
   <nav class="sublinks" aria-label="Main"><a href="index.html#packages">Packages</a><a href="radar.html" aria-current="page">On the Radar</a><a href="locker-room.html">Locker Room</a><a class="btn" href="index.html#packages">Start your evaluation</a></nav>
 </div></header>
 
-<section class="title"><div class="in">
-  <h1>On the Radar</h1>
-  <p>Football players our film team has broken down. Tap a player to see their size, stats and film strengths.</p>
+<section class="title radar-hero"><div class="in">
+  <div class="rh-l">
+    <span class="eyebrow">For college coaches</span>
+    <h1>On the Radar</h1>
+    <p class="rh-tag">Next Man Up Starts Here.</p>
+    <p>Film-reviewed prospects from programs you're not watching yet. Free, no login.</p>
+  </div>
+  <div class="rh-r">
+    <ul class="coach-r">
+      <li><strong>Film strengths</strong> from our evaluations</li>
+      <li><strong>Size, GPA, stats and film</strong> on one page</li>
+      <li><strong>Reach the family</strong> through their profile or <a href="mailto:betonyouhq@gmail.com">betonyouhq@gmail.com</a></li>
+    </ul>
+    <p class="coach-note">Measurables and grades are reported by families. Please verify with the athlete's high school.</p>
+  </div>
 </div></section>
 
 <main class="wrapl">
@@ -55,6 +79,7 @@
     <label>State<select id="fState"><option value="">All states</option></select></label>
     <label>Position<select id="fPos"><option value="">All positions</option></select></label>
     <label>Class<select id="fClass"><option value="">All classes</option></select></label>
+    <label>GPA<select id="fGpa"><option value="">Any GPA</option><option value="3.5">3.5 and up</option><option value="3.0">3.0 and up</option><option value="2.5">2.5 and up</option><option value="2.3">2.3 and up</option></select></label>
     <span class="count" id="count" aria-live="polite"></span>
   </div>
   <div class="grid" id="grid"></div>
@@ -86,15 +111,15 @@
   fill($('fState'),A.map(a=>a.state));fill($('fPos'),A.flatMap(a=>[a.position,a.position2]));fill($('fClass'),A.map(a=>String(a.classYear)));
   const ini=n=>n.split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase();
   function draw(){
-    const s=$('fState').value,p=$('fPos').value,c=$('fClass').value;
-    const L=A.filter(a=>(!s||a.state===s)&&(!p||a.position===p||a.position2===p)&&(!c||String(a.classYear)===c));
+    const s=$('fState').value,p=$('fPos').value,c=$('fClass').value,g=parseFloat($('fGpa').value)||0;
+    const L=A.filter(a=>(!s||a.state===s)&&(!p||a.position===p||a.position2===p)&&(!c||String(a.classYear)===c)&&(!g||(parseFloat(a.gpa)||0)>=g));
     $('count').textContent=L.length+(L.length===1?' athlete':' athletes');
     $('grid').innerHTML=L.length?L.map(a=>`<a class="card" href="athlete.html?id=${encodeURIComponent(a.id)}">
       <div class="top"><span class="num" aria-hidden="true">${a.jersey?'#'+esc(a.jersey):''}</span><span class="av" aria-hidden="true">${esc(ini(a.name))}</span><div><h3>${esc(a.name)}</h3><p>${esc(a.school)}${a.state?', '+esc(a.state):''}</p></div></div>
-      <div class="body"><div class="tags"><span class="tag">${esc(a.position)}${a.position2?' / '+esc(a.position2):''}</span><span class="tag">Class of ${esc(a.classYear)}</span>${a.height?`<span class="tag">${esc(a.height)} · ${esc(a.weight)} lbs</span>`:''}${a.sample?'<span class="tag sampletag">Sample</span>':''}</div>
-      <p>${esc(a.summary)}</p><span class="go">View profile</span></div></a>`).join(''):'<div class="empty">No athletes match those filters yet.</div>';
+      <div class="body"><div class="tags"><span class="tag">${esc(a.position)}${a.position2?' / '+esc(a.position2):''}</span><span class="tag">Class of ${esc(a.classYear)}</span>${a.height?`<span class="tag">${esc(a.height)} · ${esc(a.weight)} lbs</span>`:''}${a.gpa?`<span class="tag">${esc(a.gpa)} GPA</span>`:''}${a.sample?'<span class="tag sampletag">Sample</span>':''}</div>
+      <p>${esc(a.summary)}</p><span class="go">View profile</span></div></a>`).join(''):'<div class="empty">No athletes match those filters yet. Try widening your search, or email us what you\'re looking for.</div>';
   }
-  ['fState','fPos','fClass'].forEach(id=>$(id).addEventListener('change',draw));draw();
+  ['fState','fPos','fClass','fGpa'].forEach(id=>$(id).addEventListener('change',draw));draw();
 }
 </script>
 </body>
