@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Request received · Bet on You HQ</title>
-<meta name="claude:search" content="Confirmation page shown after a family submits a film evaluation request to Bet on You HQ. Explains what happens next: review, payment instructions, and delivery. Short field green and gold page.">
+<meta name="claude:search" content="Confirmation page shown after a family submits a film evaluation request to Bet on You HQ. Explains what happens next: review, payment instructions, and delivery. Short black, white and lime page.">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,7 +35,7 @@
     <p><a class="btn" data-pay="radar-trial" href="request.html?pkg=spotlight">Claim 30 days free</a></p>
   </div>
   <div class="box" id="radarDone" hidden style="border-left-color:#bfdc03"><h3 style="margin-top:0">You're On the Radar!</h3><p>Your On the Radar Monthly plan is set up, and your first 30 days are free. We'll email you about your profile and first graphic.</p></div>
-  <script>try{if(new URLSearchParams(location.search).get('radar')==='1'){document.getElementById('radarOffer').hidden=true;document.getElementById('radarDone').hidden=false;}}catch(e){}</script>
+  <script>try{if(new URLSearchParams(location.search).get('radar')==='1'){document.getElementById('radarOffer').hidden=true;document.getElementById('radarDone').hidden=false;var h=document.querySelector('.title h1');if(h)h.textContent="You're On the Radar!";var sp=document.querySelector('.title p');if(sp)sp.textContent='Your On the Radar Monthly plan is set up.';}}catch(e){}</script>
   <p>While you wait, work through our free <a href="starter-guide.html">Recruiting Playbook</a>.</p>
   <p><a class="btn" href="index.html">Back to home</a></p>
 </main>
