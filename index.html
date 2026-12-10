@@ -39,21 +39,23 @@ p{margin:0 0 1em;max-width:66ch}a{color:inherit}
 
 <style>
 .nav{position:sticky;top:0;z-index:10;background:#fff;color:#0e0f11;border-bottom:4px solid var(--gold);box-shadow:0 2px 10px rgba(0,0,0,.08)}
-.nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap;max-width:calc(1240px + 2*max(5vw,16px))}
 .logo{display:flex;align-items:center;text-decoration:none}
 .logo img{height:48px;width:auto;display:block}
 @media(max-width:760px){.logo img{height:36px}}
-.links{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap;font-weight:600;font-size:15px}
+.links{display:flex;gap:16px;margin-left:auto;flex-wrap:wrap;font-weight:600;font-size:15px}
 .links a{text-decoration:none;padding:8px 0;border-bottom:3px solid transparent}.links a:hover{border-bottom-color:var(--gold)}
-@media(max-width:760px){.links{order:3;width:100%;margin:0;gap:14px;overflow-x:auto;flex-wrap:nowrap}.links a{flex:none}.nav .btn{display:none}}
+@media(max-width:1260px) and (min-width:861px){.links{gap:14px;font-size:14px}.nav .wrap{gap:14px}.logo img{height:40px}}
+@media(max-width:1160px) and (min-width:861px){.nav .btn{display:none}}
+@media(max-width:860px){.links{order:3;width:100%;margin:0;gap:14px;overflow-x:auto;flex-wrap:nowrap}.links a{flex:none}.nav .btn{display:none}}
 </style>
 <header class="nav">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Bet on You HQ home"><img src="logo.png" alt="Bet on You HQ: The Film Room" width="900" height="161"></a>
     <nav class="links" aria-label="Main">
-      <a href="#paths">Services</a><a href="#how">How it works</a><a href="#packages">Packages</a><a href="radar.html">On the Radar</a><a href="locker-room.html">Locker Room</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+      <a href="#paths">Services</a><a href="#how">How it works</a><a href="#packages">Packages</a><a href="radar.html">On the Radar</a><a href="locker-room.html">Locker Room</a><a href="#faq">FAQ</a>
     </nav>
-    <a class="btn gold" href="#contact">Start your evaluation</a>
+    <a class="btn gold" href="#packages">Start your evaluation</a>
   </div>
 </header>
 
@@ -78,7 +80,7 @@ p{margin:0 0 1em;max-width:66ch}a{color:inherit}
     <div>
       <h1>Your film tells a story. <span>Make it count.</span></h1>
       <p class="lead">We study every snap you send, call out the habits college coaches look for, and hand you a game plan for your next practice, game and camp — plus custom graphics and a spot On the Radar to help you get noticed.</p>
-      <div class="cta"><a class="btn gold" href="#contact">Start your evaluation</a><a class="btn ghost" href="#packages">View packages</a></div>
+      <div class="cta"><a class="btn gold" href="#packages">Start your evaluation</a><a class="btn ghost" href="sample-evaluation.html">See a sample evaluation</a></div>
       <ul class="ticks"><li>Built for high school football</li><li>Parents welcome</li><li>Results in days, not weeks</li></ul>
     </div>
     <div class="frame" role="img" aria-label="A game film frame with a play drawn on it: offense and defense marked, a gold route highlighted, and a film scrub bar with tagged reps along the bottom.">
@@ -230,6 +232,7 @@ p{margin:0 0 1em;max-width:66ch}a{color:inherit}
         <p class="free30">First 30 days free when you add it to a First Look or Film Room Breakdown.</p>
         <a class="btn ghost" data-pay="spotlight" href="request.html?pkg=spotlight">Get On the Radar</a></article>
     </div>
+    <p class="checkout-note">Pay securely with a card, Apple Pay or Google Pay, then you'll go straight to a short form for your athlete's details and film link. Not sure which package fits? <a href="request.html">Send us a request</a> and we'll recommend one.</p>
   </div>
 </section>
 
@@ -295,23 +298,13 @@ p{margin:0 0 1em;max-width:66ch}a{color:inherit}
 .other{color:#c9ccd0}.other a{color:var(--gold);font-weight:600}
 .mail{font:700 20px "Barlow Condensed",sans-serif;color:var(--gold);word-break:break-all}
 @media(max-width:820px){.start{grid-template-columns:1fr}}
+.contact-slim{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between}
+.checkout-note{max-width:70ch;margin:26px auto 0;text-align:center;color:var(--mute);font-size:16px}.checkout-note a{font-weight:600}
 </style>
-<section class="band green" id="contact">
-  <div class="wrap">
-    <h2>Start your evaluation</h2>
-    <p>Three steps, all online. Your evaluation starts as soon as we have your film.</p>
-    <div class="start">
-      <div class="st"><b>1 · Choose and pay</b><p>Pick your package and check out securely with a card, Apple Pay or Google Pay.</p></div>
-      <div class="st"><b>2 · Tell us about your athlete</b><p>You'll go straight to a short form for athlete details and your film link.</p></div>
-      <div class="st"><b>3 · Get your results</b><p>Your report, graphics and On the Radar profile arrive by email within your package's turnaround.</p></div>
-    </div>
-    <div class="paybtns">
-      <a class="btn gold" data-pay="first-look" href="request.html?pkg=first-look">First Look · $25</a>
-      <a class="btn gold" data-pay="film-room" href="request.html?pkg=film-room">Film Room Breakdown · $100</a>
-      <a class="btn ghost" data-pay="spotlight" href="request.html?pkg=spotlight">On the Radar Monthly · $15/mo</a>
-    </div>
-    <p class="other">Not sure which package fits? <a href="request.html">Send us a request</a> and we'll recommend one.<br>Questions: <span class="mail">betonyouhq@gmail.com</span></p>
-    <p class="other">Follow us: <a href="https://www.instagram.com/betonyouhq" target="_blank" rel="noopener">Instagram</a> · <a href="https://x.com/betonyouhq" target="_blank" rel="noopener">X</a> · <a href="https://www.facebook.com/betonyouhq" target="_blank" rel="noopener">Facebook</a></p>
+<section class="band green" id="contact" style="padding-block:44px">
+  <div class="wrap contact-slim">
+    <div><h2 style="margin:0 0 6px">Questions?</h2><p class="other" style="margin:0">Email us at <span class="mail">betonyouhq@gmail.com</span></p></div>
+    <p class="other" style="margin:0">Follow us: <a href="https://www.instagram.com/betonyouhq" target="_blank" rel="noopener">Instagram</a> · <a href="https://x.com/betonyouhq" target="_blank" rel="noopener">X</a> · <a href="https://www.facebook.com/betonyouhq" target="_blank" rel="noopener">Facebook</a></p>
   </div>
 </section>
 
