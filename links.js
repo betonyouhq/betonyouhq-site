@@ -15,8 +15,8 @@ window.BOY_PAY = {
   /* On the Radar Monthly with the first 30 days free, offered only after an evaluation purchase */
   "radar-trial": "https://buy.stripe.com/6oU28r9898su2ArbTP04805",
   /* Recruiting Command Center (Claude skill) */
-  "cc-skill": "https://buy.stripe.com/5kQfZh0BD5gi6QHf6104806",          // Recruiting Command Center skill, $29
-  "cc-skill-setup": "https://buy.stripe.com/7sY3cv4RT4cecb1ga504807"     // Skill $29 + We'll Set It Up For You $49
+  "cc-member": "https://buy.stripe.com/dRm9AT1FH8sugrh7Dz04808",         // Recruiting Command Center $29 + Command Center Membership $15/mo
+  "cc-member-setup": "https://buy.stripe.com/3cIaEXfwxaAC0sjaPL04809"    // + We'll Set It Up For You $49 (+ membership)
 };
 /* Web3Forms access key (free at web3forms.com, sent to betonyouhq@gmail.com).
    Paste it between the quotes. It is safe to have in public code. */
