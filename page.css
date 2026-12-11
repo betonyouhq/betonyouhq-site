@@ -36,8 +36,9 @@ footer p{margin:0;max-width:62ch}
 .sublinks a:not(.btn){text-decoration:none;padding:8px 0;border-bottom:3px solid transparent}
 .sublinks a:not(.btn):hover,.sublinks a[aria-current]{border-bottom-color:var(--gold)}
 .sublinks .btn{min-height:42px;padding:0 18px;font-size:17px}
-@media(max-width:1260px) and (min-width:861px){.sublinks{gap:14px;font-size:14px}.nav .in{gap:14px}.nav .logo img{height:40px}}
-@media(max-width:1160px) and (min-width:861px){.sublinks .btn{display:none}}
+@media(max-width:1380px) and (min-width:861px){.sublinks{gap:14px;font-size:14px}.nav .in{gap:14px}.nav .logo img{height:40px}}
+@media(max-width:1260px) and (min-width:861px){.sublinks .btn{display:none}}
+@media(max-width:1000px) and (min-width:861px){.sublinks{gap:10px;font-size:13px}.nav .in{gap:10px}.nav .logo img{height:32px}}
 @media(max-width:860px){.sublinks{margin-left:0;width:100%;gap:0 16px;flex-wrap:wrap}.sublinks a{flex:none}.sublinks a:not(.btn){padding:5px 0}html{scroll-padding-top:150px}.sublinks .btn{display:none}}
 
 .social{display:flex;gap:10px;margin-top:14px;justify-content:flex-end}.social a{width:44px;height:44px;border-radius:50%;background:var(--gold);display:grid;place-items:center;padding:0;border:0}.social a:hover{background:#fff}.social svg{width:20px;height:20px;fill:#0e0f11}.social a:hover svg{fill:#0e0f11}
