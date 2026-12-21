@@ -292,6 +292,7 @@ p{margin:0 0 1em;max-width:66ch}a{color:inherit}
       <button class="btn gold" type="submit">Get the guide</button>
       <p class="fine" style="font-size:14px;color:var(--mute);margin:12px 0 0">You'll go straight to the guide after you sign up.</p>
     </form>
+    <script>document.getElementById("guideForm").addEventListener("submit",function(){try{localStorage.setItem("boyListMember",JSON.stringify({email:document.getElementById("gEmail").value,at:new Date().toISOString()}))}catch(e){}});</script>
   </div>
 </section>
 
